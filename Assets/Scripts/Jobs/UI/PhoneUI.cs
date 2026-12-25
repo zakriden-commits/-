@@ -146,7 +146,7 @@ public sealed class PhoneUI : MonoBehaviour
             PurchaseCar(CarStyle.Bus, 1800f);
         }
         UiKit.Label("Купленная машина появится рядом. Подойдите и нажмите E.", new Rect(24f, 238f, 480f, 50f), 16);
-        UiKit.Label("В салоне доступен тест-драйв выставочных машин.", new Rect(24f, 296f, 480f, 28f), 16, Color.yellow);
+        UiKit.Label("Выставочные машины доступны для осмотра; покупка — через каталог.", new Rect(24f, 296f, 480f, 28f), 16, Color.yellow);
     }
 
     private void PurchaseCar(CarStyle style, float price)

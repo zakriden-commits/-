@@ -140,7 +140,7 @@ public sealed class CarControl : MonoBehaviour
         Interact interact = GetComponent<Interact>();
         if (interact != null)
         {
-            interact.Prompt = value ? "E — тест-драйв" : "E — сесть в машину";
+            interact.Prompt = value ? "E — осмотреть машину" : "E — сесть в машину";
         }
     }
 
@@ -151,7 +151,7 @@ public sealed class CarControl : MonoBehaviour
         {
             interact = gameObject.AddComponent<Interact>();
         }
-        interact.Prompt = DisplayOnly ? "E — тест-драйв" : "E — сесть в машину";
+        interact.Prompt = DisplayOnly ? "E — осмотреть машину" : "E — сесть в машину";
         interact.Radius = Mathf.Max(3.2f, Profile.Length * 0.62f);
         interact.Interacted += delegate(PlayerController player)
         {
@@ -169,7 +169,9 @@ public sealed class CarControl : MonoBehaviour
             }
             else if (!CanEnter)
             {
-                Notify.Show("Эта машина недоступна для вождения.");
+                Notify.Show(DisplayOnly
+                    ? "Выставочная машина доступна для осмотра; покупка — через каталог."
+                    : "Эта машина недоступна для вождения.");
             }
         };
     }

@@ -11,6 +11,15 @@ public sealed class StraxDoor : MonoBehaviour
     private Quaternion closedRotation;
     private bool configured;
 
+    // The FBX nodes contain a -90 degree axis-conversion rotation.  Rotating
+    // Leaf.localRotation around its local Y axis would therefore tip the door
+    // around a horizontal axis.  Doors hinge around world up instead; keeping
+    // the closed world rotation also preserves the layout's yaw.
+    private static Quaternion HingeRotation(Quaternion closed, float angle)
+    {
+        return Quaternion.AngleAxis(angle, Vector3.up) * closed;
+    }
+
     public void Configure(Transform leaf, Collider leafCollider, float angle = 95f)
     {
         Leaf = leaf;
@@ -18,7 +27,7 @@ public sealed class StraxDoor : MonoBehaviour
         OpenAngle = angle;
         if (Leaf != null)
         {
-            closedRotation = Leaf.localRotation;
+            closedRotation = Leaf.rotation;
         }
         configured = true;
         IsOpen = false;
@@ -35,7 +44,7 @@ public sealed class StraxDoor : MonoBehaviour
             return;
         }
         IsOpen = !IsOpen;
-        Leaf.localRotation = closedRotation * Quaternion.Euler(0f, IsOpen ? OpenAngle : 0f, 0f);
+        Leaf.rotation = HingeRotation(closedRotation, IsOpen ? OpenAngle : 0f);
         if (LeafCollider != null)
         {
             // Keeping the leaf collider enabled while it swings would make the

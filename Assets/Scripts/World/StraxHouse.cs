@@ -217,14 +217,30 @@ public sealed class StraxHouse : MonoBehaviour
         AddWall("BS", 3.6f, 6.6f, -1.7f, -1.6f);
         AddWall("BN", 3.6f, 6.6f, 1.6f, 1.7f);
 
-        // A walkable ramp complements the authored stair mesh.  It is collision
-        // only, so it does not cover the stairs with a visible placeholder.
-        var ramp = new GameObject("Stair_walkable_ramp");
+        // The authored steps rise from z=-3.9 (0.17 m) to z=-6.3 (1.7 m).
+        // Build the collision ramp between those top-surface endpoints rather
+        // than guessing an angle: local +Z points downhill, and the box top is
+        // offset by half its thickness so it meets the first and last steps.
+        AddWalkableRamp("Stair_walkable_ramp",
+            new Vector3(-5.225f, 0.17f, -3.9f),
+            new Vector3(-5.225f, 1.7f, -6.3f), 1.15f, 0.12f);
+    }
+
+    private void AddWalkableRamp(string name, Vector3 low, Vector3 high, float width, float thickness)
+    {
+        Vector3 downhill = low - high;
+        float length = downhill.magnitude;
+        if (length < 0.001f)
+        {
+            return;
+        }
+        Quaternion rotation = Quaternion.LookRotation(downhill / length, Vector3.up);
+        var ramp = new GameObject(name);
         ramp.transform.SetParent(collisions, false);
-        ramp.transform.localPosition = new Vector3(-5.225f, 1.675f, -5.175f);
-        ramp.transform.localRotation = Quaternion.Euler(-52.7f, 0f, 0f);
+        ramp.transform.localPosition = (low + high) * 0.5f - rotation * Vector3.up * (thickness * 0.5f);
+        ramp.transform.localRotation = rotation;
         BoxCollider rampCollider = ramp.AddComponent<BoxCollider>();
-        rampCollider.size = new Vector3(1.15f, 0.12f, 4.2f);
+        rampCollider.size = new Vector3(width, thickness, length);
     }
 
     private void BuildPropCollidersAndDoors()
@@ -274,7 +290,8 @@ public sealed class StraxHouse : MonoBehaviour
             leafCollider = box;
         }
         StraxDoor door = holder.gameObject.AddComponent<StraxDoor>();
-        door.Configure(leaf, leafCollider, id == "FrontDoor" ? 100f : 90f);
+        float angle = id == "FrontDoor" ? -100f : id == "PantryDoor" ? 100f : id == "NeighborDoor" ? -96f : -95f;
+        door.Configure(leaf, leafCollider, angle);
         Doors.Add(door);
         AddInteraction(holder, id == "FrontDoor" ? "E — открыть/закрыть дверь" : "E — дверь", 2.4f,
             delegate { door.Toggle(); });
@@ -282,6 +299,9 @@ public sealed class StraxHouse : MonoBehaviour
 
     private void ConfigureFridge(Transform holder)
     {
+        // The fridge cabinet is solid even though only its door swings.  The
+        // proximity interactions do not need a raycast through the cabinet.
+        AddBoundsCollider(holder, "Fridge");
         Transform leaf = FindDeep(holder, "Door");
         if (leaf == null)
         {
@@ -305,7 +325,7 @@ public sealed class StraxHouse : MonoBehaviour
             leafCollider = box;
         }
         StraxDoor door = holder.gameObject.AddComponent<StraxDoor>();
-        door.Configure(leaf, leafCollider, 105f);
+        door.Configure(leaf, leafCollider, -105f);
         Doors.Add(door);
         AddInteraction(holder, "E — холодильник", 2.2f, delegate { door.Toggle(); });
     }
