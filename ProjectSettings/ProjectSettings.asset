@@ -1,0 +1,12 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1557841000 &1
+PlayerSettings:
+  serializedVersion: 21
+  companyName: Ataginsk
+  productName: Ataginsk
+  activeInputHandler: 0
+  apiCompatibilityLevel: 6
+  scriptingBackend:
+    1: 1
+    2: 1

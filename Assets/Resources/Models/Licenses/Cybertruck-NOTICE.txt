@@ -1,0 +1,21 @@
+Tesla Cybertruck — attribution and modification notice
+
+Title: Tesla Cybertruck
+Author: hashikemu
+Original model: https://skfb.ly/6QSBr
+Source distribution used: models/truck.glb in https://github.com/AnthonE/oneshot
+License: Creative Commons Attribution 4.0 International (CC-BY 4.0)
+License URI: https://creativecommons.org/licenses/by/4.0/
+
+The upstream notice describes these changes to the truck: its far LOD and
+cracked-glass decal were removed, its tyres were split into four wheels, it was
+turned and centred, its bed cover was removed and a deck added, and its textures
+were resized and re-encoded as JPEG. Its steel panels and tyres use ambientCG
+Metal009 and Rubber004 materials (CC0, https://ambientcg.com).
+
+This Unity project additionally removes wheel meshes from the exported body,
+aligns and scales the body, grounds it, joins the body mesh, and writes isolated
+texture files. The game creates procedural wheels and physics.
+
+The Cybertruck is not CC0. Preserve this notice and the CC-BY 4.0 attribution
+with redistributions of cyber.fbx and its textures.

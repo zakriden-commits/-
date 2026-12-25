@@ -1,0 +1,26 @@
+# Generated build and local QA artifacts
+node_modules/
+dist/
+previews/
+shots/
+coverage/
+
+# Local environment / editor files
+.DS_Store
+*.log
+
+# Unity-generated files (never commit Library/Temp/obj or IDE projects)
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+*.csproj
+*.sln
+*.userprefs
+
+# Python bytecode
+__pycache__/
+*.py[cod]
