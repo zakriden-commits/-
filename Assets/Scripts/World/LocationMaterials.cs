@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>Shared textured materials for the authored showroom and jail sets.</summary>
 public static class LocationMaterials
