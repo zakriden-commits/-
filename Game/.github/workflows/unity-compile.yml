@@ -25,6 +25,18 @@ jobs:
           status=$?
           cat unity-compile.log
           exit "$status"
+      - name: Annotate compile errors
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          lines = Path('unity-compile.log').read_text(errors='replace').splitlines()
+          interesting = [line for line in lines if any(token in line.lower() for token in ('error', 'exception', 'failed', 'nuget', 'msb', 'cs'))]
+          if not interesting:
+              interesting = lines[-20:]
+          for line in interesting[:45]:
+              print('::error::' + line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          PY
       - name: Upload compile log
         if: failure()
         uses: actions/upload-artifact@v4

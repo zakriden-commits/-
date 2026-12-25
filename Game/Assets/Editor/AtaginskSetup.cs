@@ -196,7 +196,7 @@ public static class AtaginskSetupInitializer
 
     private static void WaitForModels()
     {
-        if (AssetDatabase.isScanning || EditorApplication.isUpdating)
+        if (EditorApplication.isUpdating || EditorApplication.isCompiling)
         {
             if (retries++ < 120)
             {
