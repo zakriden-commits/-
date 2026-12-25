@@ -19,4 +19,16 @@ jobs:
         with:
           dotnet-version: 8.0.x
       - name: Compile Unity runtime scripts
-        run: dotnet build tools/unity_compile/UnityCompile.csproj --configuration Release
+        run: |
+          set +e
+          dotnet build tools/unity_compile/UnityCompile.csproj --configuration Release --verbosity normal > unity-compile.log 2>&1
+          status=$?
+          cat unity-compile.log
+          exit "$status"
+      - name: Upload compile log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-compile-log
+          path: unity-compile.log
+          if-no-files-found: ignore
