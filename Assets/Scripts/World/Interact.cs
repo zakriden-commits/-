@@ -7,6 +7,11 @@ public sealed class Interact : MonoBehaviour
     public float Radius = 2.2f;
     public event Action<PlayerController> Interacted;
 
+    public bool HasHandler
+    {
+        get { return Interacted != null; }
+    }
+
     public void InteractWith(PlayerController player)
     {
         Action<PlayerController> handlers = Interacted;

@@ -5,7 +5,8 @@ public sealed class JailSystem : MonoBehaviour
     public bool IsJailed { get; private set; }
     public float RemainingSeconds { get; private set; }
     public float JailDurationMinutes = 3f;
-    public Vector3 JailPosition = new Vector3(-15f, 0.1f, 21f);
+    public Vector3 JailPosition = new Vector3(-15f, 0.1f, 35f);
+    public Vector3 ReleasePosition = new Vector3(-15f, 0.1f, 29.8f);
 
     public void SendToJail(float minutes = 3f)
     {
@@ -18,7 +19,15 @@ public sealed class JailSystem : MonoBehaviour
             {
                 player.ExitVehicle();
             }
-            player.transform.position = JailPosition;
+            if (Game.I.World != null && Game.I.World.JailLocation != null)
+            {
+                player.transform.position = Game.I.World.JailLocation.CellPosition;
+                ReleasePosition = Game.I.World.JailLocation.ExitPosition;
+            }
+            else
+            {
+                player.transform.position = JailPosition;
+            }
             CharacterController controller = player.GetComponent<CharacterController>();
             if (controller != null)
             {
@@ -30,7 +39,7 @@ public sealed class JailSystem : MonoBehaviour
                 player.Humanoid.SetPose("sit");
             }
         }
-        Notify.Show("КПЗ: вас продержат 3 минуты.");
+        Notify.Show("КПЗ: вас продержат " + Mathf.RoundToInt(minutes) + " мин.");
     }
 
     public void Release()
@@ -40,7 +49,7 @@ public sealed class JailSystem : MonoBehaviour
         PlayerController player = Game.I == null ? null : Game.I.Player;
         if (player != null)
         {
-            player.transform.position = new Vector3(0f, 0.1f, 8f);
+            player.transform.position = ReleasePosition;
             CharacterController controller = player.GetComponent<CharacterController>();
             if (controller != null)
             {

@@ -166,11 +166,19 @@ public sealed class AtaginskSetup : AssetPostprocessor
         importer.importTangents = ModelImporterTangents.CalculateMikk;
         importer.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
         importer.materialLocation = ModelImporterMaterialLocation.External;
+        bool straxVisual = path.Replace('\\', '/').Contains("/Strax/");
+        // Strax's manifest keys are the original FBX material names.  Keeping
+        // those names lets the runtime visual loader assign the authored PBR
+        // materials instead of renaming slots after their texture filenames.
+        importer.materialName = straxVisual
+            ? ModelImporterMaterialName.BasedOnMaterialName
+            : ModelImporterMaterialName.BasedOnTextureName;
+        importer.importCameras = false;
+        importer.importLights = false;
         // Textures are isolated below Models/Textures/<asset>/ and have unique
         // filenames.  Everywhere also covers Unity versions whose default
         // local search does not descend into that asset-specific subfolder.
         importer.materialSearch = ModelImporterMaterialSearch.Everywhere;
-        importer.materialName = ModelImporterMaterialName.BasedOnTextureName;
         importer.importAnimation = character;
         importer.animationType = character ? ModelImporterAnimationType.Human : ModelImporterAnimationType.None;
         importer.avatarSetup = character ? ModelImporterAvatarSetup.CreateFromThisModel : ModelImporterAvatarSetup.NoAvatar;

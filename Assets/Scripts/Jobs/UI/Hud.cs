@@ -54,14 +54,29 @@ public sealed class Hud : MonoBehaviour
                 new Rect(Screen.width - 208f, 22f, 185f, 28f), 18, Color.white);
         }
 
+        if (Game.I.Jobs != null && Game.I.Jobs.CurrentJob != JobType.None)
+        {
+            UiKit.Panel(new Rect(12f, 96f, 390f, 60f));
+            UiKit.Label("ЗАКАЗ: " + Game.I.Jobs.GetObjective(), new Rect(24f, 106f, 360f, 48f), 16, Color.yellow);
+        }
+        if (Game.I.Fsb != null && Game.I.Fsb.WantedLevel > 0)
+        {
+            UiKit.Label("ФСБ: уровень розыска " + Game.I.Fsb.WantedLevel + "   " + Game.I.Fsb.State,
+                new Rect(12f, 154f, 390f, 28f), 16, Color.red);
+        }
+        if (player != null && player.FocusedInteract != null)
+        {
+            UiKit.Panel(new Rect(Screen.width * 0.5f - 220f, Screen.height - 116f, 440f, 34f));
+            UiKit.Label(player.FocusedInteract.Prompt, new Rect(Screen.width * 0.5f - 208f, Screen.height - 108f, 416f, 24f), 17, Color.white);
+        }
         DrawMinimap(player);
         if (messageTime > 0f && !string.IsNullOrEmpty(message))
         {
             UiKit.Panel(new Rect(Screen.width * 0.5f - 300f, Screen.height - 74f, 600f, 52f));
             UiKit.Label(message, new Rect(Screen.width * 0.5f - 288f, Screen.height - 64f, 576f, 34f), 18, Color.white);
         }
-        UiKit.Label("WASD — движение   E — действие   F12 — телефон   ЛКМ — удар",
-            new Rect(12f, Screen.height - 30f, 650f, 24f), 15, Color.white);
+        UiKit.Label("WASD — движение   E — действие   Q — выйти из авто   R — протокол ФСБ   F12 — телефон   RMB — камера",
+            new Rect(12f, Screen.height - 30f, 980f, 24f), 15, Color.white);
     }
 
     private void DrawMinimap(PlayerController player)

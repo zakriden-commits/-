@@ -91,7 +91,9 @@ public sealed class CarVisual : MonoBehaviour
         foreach (Renderer renderer in ExternalModel.GetComponentsInChildren<Renderer>(true))
         {
             string name = (renderer.name + " " + (renderer.sharedMaterial == null ? string.Empty : renderer.sharedMaterial.name)).ToLowerInvariant();
-            if (name.Contains("glass") || name.Contains("window") || name.Contains("light") || name.Contains("wheel"))
+            if (name.Contains("glass") || name.Contains("window") || name.Contains("light") ||
+                name.Contains("wheel") || name.Contains("tire") || name.Contains("tyre") ||
+                (!name.Contains("body") && !name.Contains("paint") && !name.Contains("colormap")))
             {
                 continue;
             }
@@ -127,8 +129,10 @@ public sealed class CarVisual : MonoBehaviour
 
     private void BuildWheels()
     {
-        Material tire = Art.Solid(new Color(0.025f, 0.025f, 0.028f, 1f));
-        Material rim = Art.Solid(new Color(0.45f, 0.48f, 0.52f, 1f));
+        Material tire = LocationMaterials.Surface("rubber", new Color(0.025f, 0.025f, 0.028f, 1f), 2f, 2f)
+            ?? Art.Solid(new Color(0.025f, 0.025f, 0.028f, 1f));
+        Material rim = LocationMaterials.Metal()
+            ?? Art.Solid(new Color(0.45f, 0.48f, 0.52f, 1f));
         float x = Profile.Width * 0.5f - Profile.WheelWidth * 0.5f;
         float z = Profile.Length * (Profile.Style == CarStyle.Bus ? 0.36f : 0.32f);
         Vector3[] positions =
@@ -145,10 +149,10 @@ public sealed class CarVisual : MonoBehaviour
             pivot.transform.SetParent(Body, false);
             pivot.transform.localPosition = positions[i];
             GameObject tireMesh = MeshLib.Cylinder("Tire", Profile.WheelRadius, Profile.WheelWidth,
-                Vector3.zero, tire, pivot.transform);
+                Vector3.zero, tire, pivot.transform, 24);
             tireMesh.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
             GameObject rimMesh = MeshLib.Cylinder("Rim", Profile.WheelRadius * 0.55f, Profile.WheelWidth * 1.04f,
-                Vector3.zero, rim, pivot.transform);
+                Vector3.zero, rim, pivot.transform, 24);
             rimMesh.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
             Wheels[i] = pivot.transform;
         }
@@ -170,5 +174,8 @@ public sealed class CarVisual : MonoBehaviour
         Material clothes = Art.Solid(new Color(0.10f, 0.12f, 0.16f, 1f));
         MeshLib.Capsule("Driver_body", 0.18f, 0.72f, Vector3.zero, clothes, DriverDummy);
         MeshLib.Sphere("Driver_head", 0.14f, new Vector3(0f, 0.52f, 0f), Art.Solid(new Color(0.65f, 0.48f, 0.34f, 1f)), DriverDummy);
+        // The procedural capsule is only an anchor placeholder, not a visible
+        // substitute for a character.  Keep it hidden in the shipped game.
+        DriverDummy.gameObject.SetActive(false);
     }
 }

@@ -1,12 +1,14 @@
 using UnityEngine;
 
-/// <summary>WheelCollider based vehicle physics and old Input Manager controls.</summary>
+/// <summary>WheelCollider vehicle physics, player entry and AI driving contract.</summary>
 [RequireComponent(typeof(Rigidbody))]
 public sealed class CarControl : MonoBehaviour
 {
     public CarProfile Profile;
     public CarVisual Visual;
     public bool PlayerDriven;
+    public bool DisplayOnly;
+    public bool CanEnter = true;
     public float SpeedKph;
     public float AIThrottle;
     public float AISteer;
@@ -17,6 +19,9 @@ public sealed class CarControl : MonoBehaviour
     private bool initialized;
     private bool stopped;
     private float wheelSpin;
+    private float smoothedSteer;
+    private float lastCollisionDamage;
+    private bool interactionAdded;
 
     private void Awake()
     {
@@ -61,6 +66,11 @@ public sealed class CarControl : MonoBehaviour
         Visual.Build();
         SetupPhysics();
         initialized = true;
+        if (!interactionAdded)
+        {
+            interactionAdded = true;
+            AddInteraction();
+        }
     }
 
     public static CarControl Create(CarProfile profile, Transform parent, Vector3 position)
@@ -88,16 +98,21 @@ public sealed class CarControl : MonoBehaviour
         if (value)
         {
             stopped = false;
+            AIThrottle = 0f;
+            AISteer = 0f;
         }
         if (Visual != null)
         {
-            Visual.SetDriverVisible(!value);
+            // Do not show the lightweight capsule placeholder as a driver.
+            Visual.SetDriverVisible(false);
         }
     }
 
     public void Stop()
     {
         stopped = true;
+        AIThrottle = 0f;
+        AISteer = 0f;
         if (body != null)
         {
             body.velocity = Vector3.zero;
@@ -111,6 +126,52 @@ public sealed class CarControl : MonoBehaviour
                 wheelColliders[i].motorTorque = 0f;
             }
         }
+    }
+
+    public void Resume()
+    {
+        stopped = false;
+    }
+
+    public void SetDisplayOnly(bool value)
+    {
+        DisplayOnly = value;
+        CanEnter = !value;
+        Interact interact = GetComponent<Interact>();
+        if (interact != null)
+        {
+            interact.Prompt = value ? "E — тест-драйв" : "E — сесть в машину";
+        }
+    }
+
+    private void AddInteraction()
+    {
+        Interact interact = GetComponent<Interact>();
+        if (interact == null)
+        {
+            interact = gameObject.AddComponent<Interact>();
+        }
+        interact.Prompt = DisplayOnly ? "E — тест-драйв" : "E — сесть в машину";
+        interact.Radius = Mathf.Max(3.2f, Profile.Length * 0.62f);
+        interact.Interacted += delegate(PlayerController player)
+        {
+            if (player == null)
+            {
+                return;
+            }
+            if (player.CurrentVehicle == this)
+            {
+                player.ExitVehicle();
+            }
+            else if (player.CurrentVehicle == null && CanEnter)
+            {
+                player.EnterVehicle(this);
+            }
+            else if (!CanEnter)
+            {
+                Notify.Show("Эта машина недоступна для вождения.");
+            }
+        };
     }
 
     private void SetupPhysics()
@@ -151,16 +212,14 @@ public sealed class CarControl : MonoBehaviour
             new Vector3(-x, Profile.WheelRadius, -z),
             new Vector3(x, Profile.WheelRadius, -z)
         };
-        // A WheelCollider cannot be duplicated on the car root. Use one child
-        // object per wheel, all under the same Rigidbody as the car.
+        // Unity's car tutorial uses separate child objects for the four wheel
+        // colliders under one car Rigidbody.  Reuse them after domain reload.
         foreach (WheelCollider oldWheel in GetComponents<WheelCollider>())
         {
             oldWheel.enabled = false;
         }
         if (physicsWheels == null)
         {
-            // Initialize can run again after a domain reload.  Reuse the
-            // existing child instead of creating a second set of wheels.
             Transform existing = transform.Find("Physics_Wheels");
             physicsWheels = existing != null ? existing.gameObject : null;
         }
@@ -175,15 +234,12 @@ public sealed class CarControl : MonoBehaviour
         {
             string wheelName = "WheelCollider_" + i;
             Transform wheelTransform = physicsWheels.transform.Find(wheelName);
-            GameObject wheelObject;
+            GameObject wheelObject = wheelTransform != null
+                ? wheelTransform.gameObject
+                : new GameObject(wheelName);
             if (wheelTransform == null)
             {
-                wheelObject = new GameObject(wheelName);
                 wheelObject.transform.SetParent(physicsWheels.transform, false);
-            }
-            else
-            {
-                wheelObject = wheelTransform.gameObject;
             }
             wheelObject.transform.localPosition = positions[i];
             wheelObject.transform.localRotation = Quaternion.identity;
@@ -194,9 +250,6 @@ public sealed class CarControl : MonoBehaviour
             }
             if (wheel == null)
             {
-                // AddComponent can fail if a custom/prefab wheel hierarchy
-                // already occupies this object.  Never dereference it: the
-                // fixed-update loops already handle a missing wheel.
                 wheelColliders[i] = null;
                 Debug.LogError("CarControl: could not create WheelCollider_" + i + " on " + name + ".", this);
                 continue;
@@ -213,8 +266,6 @@ public sealed class CarControl : MonoBehaviour
                 targetPosition = 0f
             };
             wheel.mass = Profile.Style == CarStyle.Bus ? 80f : 25f;
-            // WheelCollider has no targetCamber/camber API in Unity 2022.3.
-            // Visual camber, when needed, belongs on the wheel Transform.
             SetFriction(wheel, true, 2.4f, 1.0f);
             SetFriction(wheel, false, 2.8f, 1.2f);
         }
@@ -228,13 +279,15 @@ public sealed class CarControl : MonoBehaviour
         }
         float forwardSpeed = Vector3.Dot(body.velocity, transform.forward);
         SpeedKph = Mathf.Abs(forwardSpeed) * 3.6f;
-        float steer = PlayerDriven ? Input.GetAxisRaw("Horizontal") : AISteer;
+        float targetSteer = PlayerDriven ? Input.GetAxisRaw("Horizontal") : AISteer;
+        smoothedSteer = Mathf.Lerp(smoothedSteer, targetSteer, 1f - Mathf.Exp(-10f * Time.deltaTime));
         wheelSpin += forwardSpeed / Mathf.Max(0.1f, Profile.WheelRadius) * Time.deltaTime * Mathf.Rad2Deg;
         if (Visual != null)
         {
+            float speedSteer = smoothedSteer * Profile.SteeringAngle * Mathf.Lerp(1f, 0.45f, Mathf.Clamp01(SpeedKph / 120f));
             for (int i = 0; i < 4; i++)
             {
-                Visual.SetWheelPose(i, wheelSpin, steer * Profile.SteeringAngle);
+                Visual.SetWheelPose(i, wheelSpin, speedSteer);
             }
         }
         if (PlayerDriven && SpeedKph > 1f && Sound != null)
@@ -266,10 +319,11 @@ public sealed class CarControl : MonoBehaviour
             }
             return;
         }
-        float throttle = PlayerDriven ? Input.GetAxisRaw("Vertical") : AIThrottle;
-        float steer = PlayerDriven ? Input.GetAxisRaw("Horizontal") : AISteer;
-        bool brake = PlayerDriven && Input.GetKey(KeyCode.Space);
-        bool drift = PlayerDriven && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
+        bool phoneOpen = Game.I != null && Game.I.Phone != null && Game.I.Phone.Visible;
+        float throttle = PlayerDriven && !phoneOpen ? Input.GetAxisRaw("Vertical") : PlayerDriven ? 0f : AIThrottle;
+        float steer = PlayerDriven && !phoneOpen ? Input.GetAxisRaw("Horizontal") : PlayerDriven ? 0f : AISteer;
+        bool brake = PlayerDriven && !phoneOpen && Input.GetKey(KeyCode.Space);
+        bool drift = PlayerDriven && !phoneOpen && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift));
         float forwardSpeed = Vector3.Dot(body.velocity, transform.forward);
         float maxSpeed = Profile.MaxSpeedKph / 3.6f;
 
@@ -280,16 +334,38 @@ public sealed class CarControl : MonoBehaviour
             {
                 continue;
             }
-            wheel.steerAngle = i < 2 ? steer * Profile.SteeringAngle : 0f;
+            float speedSteer = steer * Profile.SteeringAngle * Mathf.Lerp(1f, 0.45f, Mathf.Clamp01(SpeedKph / 120f));
+            wheel.steerAngle = i < 2 ? speedSteer : 0f;
             float motor = 0f;
-            if ((throttle > 0f && forwardSpeed < maxSpeed) || (throttle < 0f && forwardSpeed > -12f))
+            if (throttle > 0f && forwardSpeed < maxSpeed)
             {
                 motor = throttle * Profile.Acceleration * body.mass * (i < 2 ? 0.35f : 0.65f);
+            }
+            else if (throttle < 0f && forwardSpeed > -12f)
+            {
+                // Reverse only after the car has nearly stopped; while moving
+                // forward the same input acts as a gentle engine brake.
+                float reverseFactor = forwardSpeed > 1f ? 0.35f : 0.55f;
+                motor = throttle * Profile.Acceleration * body.mass * reverseFactor;
             }
             wheel.motorTorque = motor;
             wheel.brakeTorque = brake ? Profile.BrakeForce * body.mass : drift && i >= 2 ? body.mass * 1.5f : 0f;
             SetFriction(wheel, true, drift ? 1.2f : 2.4f, 1.0f);
             SetFriction(wheel, false, drift ? 0.45f : 2.8f, drift ? 0.35f : 1.2f);
+        }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (!PlayerDriven || body == null || Time.time - lastCollisionDamage < 0.5f)
+        {
+            return;
+        }
+        float impact = collision.relativeVelocity.magnitude;
+        if (impact > 8f && Game.I != null && Game.I.Player != null)
+        {
+            lastCollisionDamage = Time.time;
+            Game.I.Player.TakeDamage(Mathf.Clamp((impact - 8f) * 2.5f, 1f, 35f));
         }
     }
 

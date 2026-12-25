@@ -1,0 +1,11 @@
+STRAX VISUAL ASSET SOURCES AND LICENSES
+
+The FBX house, props, layout and textures in this folder are visual assets only.
+No Strax gameplay scripts, game logic, audio, characters, or editor builder are imported.
+
+House and custom prop models: authored for the source Strax game in Blender, as documented in the source SOURCES.txt.
+Poly Haven props and PBR textures: CC0, https://polyhaven.com/license
+Source provenance: https://github.com/microsoft/Microsoft-Rocketbox (MIT) for any referenced Rocketbox material; no Strax character FBX is included here.
+Original source manifest: /tmp/strax-v2/Strax/Assets/Models/SOURCES.txt (reviewed before integration).
+
+The layout is used as authored visual placement data. Collision, doors, interactions, jobs, FSB/KPZ, showroom and vehicle behavior are implemented independently in this Unity project's Assets/Scripts.

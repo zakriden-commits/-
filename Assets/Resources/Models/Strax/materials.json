@@ -1,0 +1,4374 @@
+{
+ "materials": [
+  {
+   "name": "M_boy_body",
+   "albedo": "M_boy_body_D.jpg",
+   "normal": "M_boy_body_N.jpg",
+   "metalGloss": "M_boy_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_boy_head",
+   "albedo": "M_boy_head_D.jpg",
+   "normal": "M_boy_head_N.jpg",
+   "metalGloss": "M_boy_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_dad_body",
+   "albedo": "M_dad_body_D.jpg",
+   "normal": "M_dad_body_N.jpg",
+   "metalGloss": "M_dad_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_dad_head",
+   "albedo": "M_dad_head_D.jpg",
+   "normal": "M_dad_head_N.jpg",
+   "metalGloss": "M_dad_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_dad_opacity",
+   "albedo": "M_dad_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_mom_body",
+   "albedo": "M_mom_body_D.jpg",
+   "normal": "M_mom_body_N.jpg",
+   "metalGloss": "M_mom_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_mom_head",
+   "albedo": "M_mom_head_D.jpg",
+   "normal": "M_mom_head_N.jpg",
+   "metalGloss": "M_mom_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_mom_opacity",
+   "albedo": "M_mom_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_m1_body",
+   "albedo": "M_tv_m1_body_D.jpg",
+   "normal": "M_tv_m1_body_N.jpg",
+   "metalGloss": "M_tv_m1_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m1_head",
+   "albedo": "M_tv_m1_head_D.jpg",
+   "normal": "M_tv_m1_head_N.jpg",
+   "metalGloss": "M_tv_m1_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m1_opacity",
+   "albedo": "M_tv_m1_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_m2_body",
+   "albedo": "M_tv_m2_body_D.jpg",
+   "normal": "M_tv_m2_body_N.jpg",
+   "metalGloss": "M_tv_m2_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m2_head",
+   "albedo": "M_tv_m2_head_D.jpg",
+   "normal": "M_tv_m2_head_N.jpg",
+   "metalGloss": "M_tv_m2_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f1_body",
+   "albedo": "M_tv_f1_body_D.jpg",
+   "normal": "M_tv_f1_body_N.jpg",
+   "metalGloss": "M_tv_f1_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f1_head",
+   "albedo": "M_tv_f1_head_D.jpg",
+   "normal": "M_tv_f1_head_N.jpg",
+   "metalGloss": "M_tv_f1_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f1_opacity",
+   "albedo": "M_tv_f1_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_f2_body",
+   "albedo": "M_tv_f2_body_D.jpg",
+   "normal": "M_tv_f2_body_N.jpg",
+   "metalGloss": "M_tv_f2_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f2_head",
+   "albedo": "M_tv_f2_head_D.jpg",
+   "normal": "M_tv_f2_head_N.jpg",
+   "metalGloss": "M_tv_f2_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f2_opacity",
+   "albedo": "M_tv_f2_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_wall",
+   "albedo": "M_wall_D.jpg",
+   "normal": "M_wall_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 0.6,
+   "tileY": 0.6,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_floor",
+   "albedo": "M_floor_D.jpg",
+   "normal": "M_floor_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.38,
+   "tileX": 0.55,
+   "tileY": 0.55,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ceiling",
+   "albedo": "M_ceiling_D.png",
+   "normal": "M_ceiling_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.08,
+   "tileX": 0.5,
+   "tileY": 0.5,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_wood",
+   "albedo": "M_wood_D.png",
+   "normal": "M_wood_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.75,
+    0.62,
+    0.5,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_wooddark",
+   "albedo": "M_wood_D.png",
+   "normal": "M_wood_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.34,
+    0.26,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_rust",
+   "albedo": "M_rust_D.png",
+   "normal": "M_rust_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.6,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_blanket",
+   "albedo": "M_fabric_D.png",
+   "normal": "M_fabric_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.55,
+    0.5,
+    0.62,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 2,
+   "tileY": 2,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_pillow",
+   "albedo": "M_fabric_D.png",
+   "normal": "M_fabric_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    0.96,
+    0.86,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 2,
+   "tileY": 2,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_curtain",
+   "albedo": "M_fabric_D.png",
+   "normal": "M_fabric_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.12,
+    0.1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 3,
+   "tileY": 3,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bathwall",
+   "albedo": "M_bathwall_D.jpg",
+   "normal": "M_bathwall_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.55,
+   "tileX": 0.9,
+   "tileY": 0.9,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bathfloor",
+   "albedo": "M_bathfloor_D.jpg",
+   "normal": "M_bathfloor_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "tileX": 0.8,
+   "tileY": 0.8,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tub",
+   "albedo": "M_tub_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_porcelain",
+   "albedo": "M_tub_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.92,
+    0.9,
+    0.85,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_fridge",
+   "albedo": "M_fridge_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.1,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_fridgein",
+   "albedo": "M_fridge_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.93,
+    0.97,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.04,
+    0.045,
+    0.05
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_gasket",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.08,
+    0.08,
+    0.085,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_chrome",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.75,
+    0.76,
+    0.78,
+    1
+   ],
+   "metallic": 0.95,
+   "smoothness": 0.72,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_shelfglass",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.75,
+    0.9,
+    0.9,
+    0.28
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_glass",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.22
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_windowglass",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.05,
+    0.08,
+    0.14,
+    0.35
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.9,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_salt",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.95,
+    0.95,
+    0.93,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_black",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.015,
+    0.012,
+    0.01,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_brass",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.6,
+    0.45,
+    0.2,
+    1
+   ],
+   "metallic": 0.85,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bulb",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    0.85,
+    0.55,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    1.6,
+    1.2,
+    0.6
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_water",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.28,
+    0.3,
+    0.18,
+    0.55
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.96,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_drop",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.75,
+    0.85,
+    0.95,
+    0.7
+   ],
+   "metallic": 0.2,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.08,
+    0.1,
+    0.12
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_skynight",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.02,
+    0.03,
+    0.07,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.03,
+    0.045,
+    0.11
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_cap",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.1,
+    0.3,
+    0.75,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_soup",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.55,
+    0.3,
+    0.08,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_mirrorfog",
+   "albedo": "M_mirrorfog_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.75,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_scanlines",
+   "albedo": "M_scanlines_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    0.75
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "tileX": 1.0,
+   "tileY": 1,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 3
+  },
+  {
+   "name": "M_static",
+   "albedo": "M_static_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "M_static_D.png",
+   "color": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.8,
+    0.8,
+    0.85
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tvscreen",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.01,
+    0.012,
+    0.012,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_milk",
+   "albedo": "M_milk_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "M_milk_D.png",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bread",
+   "albedo": "M_bread_D.png",
+   "normal": "M_bread_N.png",
+   "metalGloss": "",
+   "emissionMap": "M_bread_D.png",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.22,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.05,
+    0.035,
+    0.02
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_skyday",
+   "albedo": "M_skyday_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "M_skyday_D.png",
+   "color": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_Television_01",
+   "albedo": "M_ph_Television_01_D.png",
+   "normal": "M_ph_Television_01_N.png",
+   "metalGloss": "M_ph_Television_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_sofa_03",
+   "albedo": "M_ph_sofa_03_D.png",
+   "normal": "M_ph_sofa_03_N.png",
+   "metalGloss": "M_ph_sofa_03_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_sofa_03_fringe",
+   "albedo": "M_ph_sofa_03_fringe_D.png",
+   "normal": "M_ph_sofa_03_fringe_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_vintage_day_bed",
+   "albedo": "M_ph_vintage_day_bed_D.png",
+   "normal": "M_ph_vintage_day_bed_N.png",
+   "metalGloss": "M_ph_vintage_day_bed_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_painted_wooden_table",
+   "albedo": "M_ph_painted_wooden_table_D.png",
+   "normal": "M_ph_painted_wooden_table_N.png",
+   "metalGloss": "M_ph_painted_wooden_table_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_painted_wooden_chair_02",
+   "albedo": "M_ph_painted_wooden_chair_02_D.png",
+   "normal": "M_ph_painted_wooden_chair_02_N.png",
+   "metalGloss": "M_ph_painted_wooden_chair_02_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_WoodenTable_03",
+   "albedo": "M_ph_WoodenTable_03_D.png",
+   "normal": "M_ph_WoodenTable_03_N.png",
+   "metalGloss": "M_ph_WoodenTable_03_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_electric_stove",
+   "albedo": "M_ph_electric_stove_D.png",
+   "normal": "M_ph_electric_stove_N.png",
+   "metalGloss": "M_ph_electric_stove_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_electric_stove_glass",
+   "albedo": "M_ph_electric_stove_glass_D.png",
+   "normal": "M_ph_electric_stove_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_pot_enamel_01",
+   "albedo": "M_ph_pot_enamel_01_D.png",
+   "normal": "M_ph_pot_enamel_01_N.png",
+   "metalGloss": "M_ph_pot_enamel_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_electric_kettle",
+   "albedo": "M_ph_vintage_electric_kettle_D.png",
+   "normal": "M_ph_vintage_electric_kettle_N.png",
+   "metalGloss": "M_ph_vintage_electric_kettle_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_electric_kettle_glass",
+   "albedo": "M_ph_vintage_electric_kettle_glass_D.png",
+   "normal": "M_ph_vintage_electric_kettle_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_painted_wooden_cabinet",
+   "albedo": "M_ph_painted_wooden_cabinet_D.png",
+   "normal": "M_ph_painted_wooden_cabinet_N.png",
+   "metalGloss": "M_ph_painted_wooden_cabinet_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_painted_wooden_shelves",
+   "albedo": "M_ph_painted_wooden_shelves_D.png",
+   "normal": "M_ph_painted_wooden_shelves_N.png",
+   "metalGloss": "M_ph_painted_wooden_shelves_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_radio_transceiver",
+   "albedo": "M_ph_vintage_radio_transceiver_D.png",
+   "normal": "M_ph_vintage_radio_transceiver_N.png",
+   "metalGloss": "M_ph_vintage_radio_transceiver_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_radio_transceiver_accessories",
+   "albedo": "M_ph_vintage_radio_transceiver_accessories_D.png",
+   "normal": "M_ph_vintage_radio_transceiver_accessories_N.png",
+   "metalGloss": "M_ph_vintage_radio_transceiver_accessories_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_wall_clock",
+   "albedo": "M_ph_wall_clock_D.png",
+   "normal": "M_ph_wall_clock_N.png",
+   "metalGloss": "M_ph_wall_clock_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_wall_clock_glass",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_ornate_mirror_01",
+   "albedo": "M_ph_ornate_mirror_01_D.png",
+   "normal": "M_ph_ornate_mirror_01_N.png",
+   "metalGloss": "M_ph_ornate_mirror_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_hanging_industrial_lamp",
+   "albedo": "M_ph_hanging_industrial_lamp_D.png",
+   "normal": "M_ph_hanging_industrial_lamp_N.png",
+   "metalGloss": "M_ph_hanging_industrial_lamp_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_hanging_industrial_lamp_glass",
+   "albedo": "",
+   "normal": "M_ph_hanging_industrial_lamp_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_lightbulb_01_glass",
+   "albedo": "M_ph_lightbulb_01_glass_D.png",
+   "normal": "M_ph_lightbulb_01_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_lightbulb_01_base",
+   "albedo": "M_ph_lightbulb_01_base_D.png",
+   "normal": "M_ph_lightbulb_01_base_N.png",
+   "metalGloss": "M_ph_lightbulb_01_base_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_russian_food_cans_01",
+   "albedo": "M_ph_russian_food_cans_01_D.png",
+   "normal": "M_ph_russian_food_cans_01_N.png",
+   "metalGloss": "M_ph_russian_food_cans_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_wooden_bowl_01",
+   "albedo": "M_ph_wooden_bowl_01_D.png",
+   "normal": "M_ph_wooden_bowl_01_N.png",
+   "metalGloss": "M_ph_wooden_bowl_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_wooden_spoon",
+   "albedo": "M_ph_wooden_spoon_D.png",
+   "normal": "M_ph_wooden_spoon_N.png",
+   "metalGloss": "M_ph_wooden_spoon_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_rubber_duck_toy",
+   "albedo": "M_ph_rubber_duck_toy_D.png",
+   "normal": "M_ph_rubber_duck_toy_N.png",
+   "metalGloss": "M_ph_rubber_duck_toy_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_drain_cleaner",
+   "albedo": "M_ph_drain_cleaner_D.png",
+   "normal": "M_ph_drain_cleaner_N.png",
+   "metalGloss": "M_ph_drain_cleaner_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_bleach_bottle",
+   "albedo": "M_ph_bleach_bottle_D.png",
+   "normal": "M_ph_bleach_bottle_N.png",
+   "metalGloss": "M_ph_bleach_bottle_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_plunger",
+   "albedo": "M_ph_plunger_D.png",
+   "normal": "M_ph_plunger_N.png",
+   "metalGloss": "M_ph_plunger_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_wooden_bucket_02",
+   "albedo": "M_ph_wooden_bucket_02_D.png",
+   "normal": "M_ph_wooden_bucket_02_N.png",
+   "metalGloss": "M_ph_wooden_bucket_02_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_street_rat",
+   "albedo": "M_ph_street_rat_D.png",
+   "normal": "M_ph_street_rat_N.png",
+   "metalGloss": "M_ph_street_rat_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_trashbag",
+   "albedo": "M_ph_trashbag_D.png",
+   "normal": "M_ph_trashbag_N.png",
+   "metalGloss": "M_ph_trashbag_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_hanging_picture_frame_01_glass",
+   "albedo": "M_ph_hanging_picture_frame_01_glass_D.png",
+   "normal": "M_ph_hanging_picture_frame_01_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_hanging_picture_frame_01_artwork",
+   "albedo": "M_ph_hanging_picture_frame_01_artwork_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_hanging_picture_frame_01",
+   "albedo": "M_ph_hanging_picture_frame_01_D.png",
+   "normal": "M_ph_hanging_picture_frame_01_N.png",
+   "metalGloss": "M_ph_hanging_picture_frame_01_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_oil_lamp_glass",
+   "albedo": "M_ph_vintage_oil_lamp_glass_D.png",
+   "normal": "M_ph_vintage_oil_lamp_glass_N.png",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_vintage_oil_lamp",
+   "albedo": "M_ph_vintage_oil_lamp_D.png",
+   "normal": "M_ph_vintage_oil_lamp_N.png",
+   "metalGloss": "M_ph_vintage_oil_lamp_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ph_vintage_oil_lamp_flame",
+   "albedo": "M_ph_vintage_oil_lamp_flame_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.8,
+    0.85,
+    0.85,
+    0.18
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    1.5,
+    0.8,
+    0.3
+   ],
+   "mode": 2
+  },
+  {
+   "name": "M_ph_painted_wooden_cabinet_02",
+   "albedo": "M_ph_painted_wooden_cabinet_02_D.png",
+   "normal": "M_ph_painted_wooden_cabinet_02_N.png",
+   "metalGloss": "M_ph_painted_wooden_cabinet_02_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_studio_news",
+   "albedo": "M_studio_news_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "M_studio_news_D.png",
+   "color": [
+    0.2,
+    0.2,
+    0.2,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.48,
+    0.48,
+    0.48
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_studio_home",
+   "albedo": "M_studio_home_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "M_studio_home_D.png",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.15,
+    0.15,
+    0.15
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m3_body",
+   "albedo": "M_tv_m3_body_D.jpg",
+   "normal": "M_tv_m3_body_N.jpg",
+   "metalGloss": "M_tv_m3_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m3_head",
+   "albedo": "M_tv_m3_head_D.jpg",
+   "normal": "M_tv_m3_head_N.jpg",
+   "metalGloss": "M_tv_m3_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m3_opacity",
+   "albedo": "M_tv_m3_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_m4_body",
+   "albedo": "M_tv_m4_body_D.jpg",
+   "normal": "M_tv_m4_body_N.jpg",
+   "metalGloss": "M_tv_m4_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m4_head",
+   "albedo": "M_tv_m4_head_D.jpg",
+   "normal": "M_tv_m4_head_N.jpg",
+   "metalGloss": "M_tv_m4_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m5_body",
+   "albedo": "M_tv_m5_body_D.jpg",
+   "normal": "M_tv_m5_body_N.jpg",
+   "metalGloss": "M_tv_m5_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m5_head",
+   "albedo": "M_tv_m5_head_D.jpg",
+   "normal": "M_tv_m5_head_N.jpg",
+   "metalGloss": "M_tv_m5_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m6_body",
+   "albedo": "M_tv_m6_body_D.jpg",
+   "normal": "M_tv_m6_body_N.jpg",
+   "metalGloss": "M_tv_m6_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m6_head",
+   "albedo": "M_tv_m6_head_D.jpg",
+   "normal": "M_tv_m6_head_N.jpg",
+   "metalGloss": "M_tv_m6_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_m6_opacity",
+   "albedo": "M_tv_m6_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_f3_body",
+   "albedo": "M_tv_f3_body_D.jpg",
+   "normal": "M_tv_f3_body_N.jpg",
+   "metalGloss": "M_tv_f3_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f3_head",
+   "albedo": "M_tv_f3_head_D.jpg",
+   "normal": "M_tv_f3_head_N.jpg",
+   "metalGloss": "M_tv_f3_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f3_opacity",
+   "albedo": "M_tv_f3_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_f4_body",
+   "albedo": "M_tv_f4_body_D.jpg",
+   "normal": "M_tv_f4_body_N.jpg",
+   "metalGloss": "M_tv_f4_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f4_head",
+   "albedo": "M_tv_f4_head_D.jpg",
+   "normal": "M_tv_f4_head_N.jpg",
+   "metalGloss": "M_tv_f4_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f4_opacity",
+   "albedo": "M_tv_f4_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_f5_body",
+   "albedo": "M_tv_f5_body_D.jpg",
+   "normal": "M_tv_f5_body_N.jpg",
+   "metalGloss": "M_tv_f5_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f5_head",
+   "albedo": "M_tv_f5_head_D.jpg",
+   "normal": "M_tv_f5_head_N.jpg",
+   "metalGloss": "M_tv_f5_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f5_opacity",
+   "albedo": "M_tv_f5_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_tv_f6_body",
+   "albedo": "M_tv_f6_body_D.jpg",
+   "normal": "M_tv_f6_body_N.jpg",
+   "metalGloss": "M_tv_f6_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f6_head",
+   "albedo": "M_tv_f6_head_D.jpg",
+   "normal": "M_tv_f6_head_N.jpg",
+   "metalGloss": "M_tv_f6_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tv_f6_opacity",
+   "albedo": "M_tv_f6_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_police_body",
+   "albedo": "M_police_body_D.jpg",
+   "normal": "M_police_body_N.jpg",
+   "metalGloss": "M_police_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police_equipment",
+   "albedo": "M_police_equipment_D.jpg",
+   "normal": "M_police_equipment_N.jpg",
+   "metalGloss": "M_police_equipment_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police_head",
+   "albedo": "M_police_head_D.jpg",
+   "normal": "M_police_head_N.jpg",
+   "metalGloss": "M_police_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police_pistol",
+   "albedo": "M_police_pistol_D.jpg",
+   "normal": "M_police_pistol_N.jpg",
+   "metalGloss": "M_police_pistol_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_monster_eye",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.005,
+    0.005,
+    0.005,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.96,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.14,
+    0.12,
+    0.06
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_monster_body",
+   "albedo": "M_monster_body_D.jpg",
+   "normal": "M_monster_body_N.jpg",
+   "metalGloss": "M_monster_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_monster_head",
+   "albedo": "M_monster_head_D.jpg",
+   "normal": "M_monster_head_N.jpg",
+   "metalGloss": "M_monster_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_leaf",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.09,
+    0.22,
+    0.06,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_clay",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.42,
+    0.17,
+    0.08,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_soil",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.06,
+    0.04,
+    0.025,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_tin",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.22,
+    0.36,
+    0.34,
+    1
+   ],
+   "metallic": 0.55,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_wax",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.86,
+    0.8,
+    0.62,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_flame",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    0.6,
+    0.2,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    2.2,
+    1.1,
+    0.35
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bookcover",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.28,
+    0.05,
+    0.05,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_pages",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.82,
+    0.76,
+    0.6,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_amber",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.2,
+    0.04,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.8,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_label",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.85,
+    0.83,
+    0.76,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_white",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.85,
+    0.85,
+    0.82,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_red",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.6,
+    0.02,
+    0.02,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_fuse",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.2,
+    0.22,
+    0.22,
+    1
+   ],
+   "metallic": 0.6,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_led",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.1,
+    0.6,
+    0.1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.1,
+    0.9,
+    0.15
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_note",
+   "albedo": "M_note_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_neighbor_body",
+   "albedo": "M_neighbor_body_D.jpg",
+   "normal": "M_neighbor_body_N.jpg",
+   "metalGloss": "M_neighbor_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_neighbor_head",
+   "albedo": "M_neighbor_head_D.jpg",
+   "normal": "M_neighbor_head_N.jpg",
+   "metalGloss": "M_neighbor_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_neighbor_opacity",
+   "albedo": "M_neighbor_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_police2_body",
+   "albedo": "M_police2_body_D.jpg",
+   "normal": "M_police2_body_N.jpg",
+   "metalGloss": "M_police2_body_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police2_equipment",
+   "albedo": "M_police2_equipment_D.jpg",
+   "normal": "M_police2_equipment_N.jpg",
+   "metalGloss": "M_police2_equipment_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police2_head",
+   "albedo": "M_police2_head_D.jpg",
+   "normal": "M_police2_head_N.jpg",
+   "metalGloss": "M_police2_head_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police2_helmet",
+   "albedo": "M_police2_helmet_D.jpg",
+   "normal": "M_police2_helmet_N.jpg",
+   "metalGloss": "M_police2_helmet_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_police2_opacity",
+   "albedo": "M_police2_opacity_D.png",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.18,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 1
+  },
+  {
+   "name": "M_police2_pistol",
+   "albedo": "M_police2_pistol_D.jpg",
+   "normal": "M_police2_pistol_N.jpg",
+   "metalGloss": "M_police2_pistol_MS.png",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_stairpaint",
+   "albedo": "M_stairpaint_D.jpg",
+   "normal": "M_stairpaint_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 0.6,
+   "tileY": 0.6,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_concrete",
+   "albedo": "M_concrete_D.jpg",
+   "normal": "M_concrete_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "tileX": 0.7,
+   "tileY": 0.7,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_sprayblue",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.05,
+    0.28,
+    0.55,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_phonebody",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.015,
+    0.015,
+    0.018,
+    1
+   ],
+   "metallic": 0.4,
+   "smoothness": 0.75,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_phonescreen",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.05,
+    0.1,
+    0.18,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.9,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.12,
+    0.3,
+    0.55
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_crust",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.55,
+    0.28,
+    0.07,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_apple",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.02,
+    0.02,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_stem",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.08,
+    0.05,
+    0.02,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_carton",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.33,
+    0.22,
+    0.1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_gunmetal",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.03,
+    0.03,
+    0.035,
+    1
+   ],
+   "metallic": 0.8,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_wallpaper",
+   "albedo": "M_wallpaper_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_stairwall",
+   "albedo": "M_stairwall_D.jpg",
+   "normal": "M_stairwall_N.jpg",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "tileX": 0.8250000000000001,
+   "tileY": 0.8250000000000001,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_steel",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.46,
+    0.48,
+    1
+   ],
+   "metallic": 0.85,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_iron",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.05,
+    0.05,
+    0.055,
+    1
+   ],
+   "metallic": 0.6,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_handle",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.28,
+    0.13,
+    0.05,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_paper",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.82,
+    0.76,
+    0.6,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_ink",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.04,
+    0.03,
+    0.03,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_crate",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.33,
+    0.2,
+    0.09,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_monster_tooth",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.55,
+    0.48,
+    0.32,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.75,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_monster_claw",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.045,
+    0.032,
+    0.025,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_beige",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.55,
+    0.5,
+    0.4,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.35,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_darkplastic",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.03,
+    0.03,
+    0.033,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_pcscreen",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.02,
+    0.06,
+    0.03,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.85,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0.06,
+    0.22,
+    0.1
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_elev",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.33,
+    0.34,
+    0.35,
+    1
+   ],
+   "metallic": 0.85,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_elevdark",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.1,
+    0.1,
+    0.11,
+    1
+   ],
+   "metallic": 0.6,
+   "smoothness": 0.4,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_redlamp",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.5,
+    0.02,
+    0.01,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    1.4,
+    0.04,
+    0.02
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_enamel",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.68,
+    0.66,
+    0.6,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.55,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_liquid",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.12,
+    0.05,
+    0.02,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_doorgreen",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.07,
+    0.13,
+    0.1,
+    1
+   ],
+   "metallic": 0.3,
+   "smoothness": 0.3,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bookred",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.22,
+    0.03,
+    0.02,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bookgreen",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.03,
+    0.1,
+    0.06,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_bookblue",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.03,
+    0.05,
+    0.13,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_radiator",
+   "albedo": "",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    0.45,
+    0.43,
+    0.38,
+    1
+   ],
+   "metallic": 0.4,
+   "smoothness": 0.4,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_photo1",
+   "albedo": "M_photo1_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_photo2",
+   "albedo": "M_photo2_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_photo3",
+   "albedo": "M_photo3_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_poster1",
+   "albedo": "M_poster1_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_poster2",
+   "albedo": "M_poster2_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_board",
+   "albedo": "M_board_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  },
+  {
+   "name": "M_family",
+   "albedo": "M_family_D.jpg",
+   "normal": "",
+   "metalGloss": "",
+   "emissionMap": "",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.12,
+   "tileX": 1.0,
+   "tileY": 1.0,
+   "emission": [
+    0,
+    0,
+    0
+   ],
+   "mode": 0
+  }
+ ]
+}

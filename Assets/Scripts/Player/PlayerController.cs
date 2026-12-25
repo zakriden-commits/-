@@ -11,6 +11,7 @@ public sealed class PlayerController : MonoBehaviour
     public CameraRig CameraRig;
     public PlayerCombat Combat;
     public CarControl CurrentVehicle { get; private set; }
+    public Interact FocusedInteract { get; private set; }
 
     private float verticalVelocity;
 
@@ -81,6 +82,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        UpdateFocus();
         if (Input.GetKeyDown(KeyCode.F12) && Game.I != null)
         {
             Game.I.TogglePhone();
@@ -96,9 +98,22 @@ public sealed class PlayerController : MonoBehaviour
         }
         if (CurrentVehicle != null)
         {
-            if (Input.GetKeyDown(KeyCode.E))
+            // Keep the player anchor with the vehicle for jobs, FSB distance
+            // checks and the camera while the CharacterController is disabled.
+            transform.position = CurrentVehicle.transform.position + Vector3.up * 0.2f;
+            if (Input.GetKeyDown(KeyCode.Q))
             {
                 ExitVehicle();
+                return;
+            }
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                // E is context-sensitive while driving: use a nearby stop,
+                // door or counter first; Q always exits the vehicle.
+                if (!TryInteract())
+                {
+                    ExitVehicle();
+                }
             }
             return;
         }
@@ -139,13 +154,24 @@ public sealed class PlayerController : MonoBehaviour
         }
     }
 
-    public void TryInteract()
+    private void UpdateFocus()
+    {
+        FocusedInteract = FindBestInteraction();
+    }
+
+    private Interact FindBestInteraction()
     {
         Interact best = null;
         float bestDistance = float.MaxValue;
         foreach (Interact item in FindObjectsOfType<Interact>())
         {
-            if (item == null || !item.enabled)
+            if (item == null || !item.enabled || !item.gameObject.activeInHierarchy || !item.HasHandler)
+            {
+                continue;
+            }
+            // The car's own enter/exit point must not swallow E when the
+            // player is driving up to a job stop or a showroom counter.
+            if (CurrentVehicle != null && item.transform == CurrentVehicle.transform)
             {
                 continue;
             }
@@ -156,10 +182,19 @@ public sealed class PlayerController : MonoBehaviour
                 bestDistance = distance;
             }
         }
+        return best;
+    }
+
+    public bool TryInteract()
+    {
+        Interact best = FindBestInteraction();
         if (best != null)
         {
             best.InteractWith(this);
+            FocusedInteract = null;
+            return true;
         }
+        return false;
     }
 
     public void EnterVehicle(CarControl car)
@@ -182,7 +217,7 @@ public sealed class PlayerController : MonoBehaviour
         {
             CameraRig.Target = car.transform;
         }
-        Notify.Show("E — выйти из машины. Space — тормоз, Shift — дрифт.");
+        Notify.Show("Q — выйти из машины. E — действие рядом. Space — тормоз, Shift — дрифт.");
     }
 
     public void ExitVehicle()

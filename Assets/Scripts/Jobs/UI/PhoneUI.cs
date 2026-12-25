@@ -22,6 +22,12 @@ public sealed class PhoneUI : MonoBehaviour
         Visible = false;
     }
 
+    public void OpenShowroom()
+    {
+        tab = 2;
+        Visible = true;
+    }
+
     private void Update()
     {
         // PlayerController owns F12 during normal play.  This fallback also
@@ -93,18 +99,16 @@ public sealed class PhoneUI : MonoBehaviour
         {
             Game.I.Jobs.TakeBusJob();
         }
-        if (UiKit.Button("Остановка", new Rect(24f, 174f, 210f, 38f)) && Game.I.Jobs != null)
+        if (UiKit.Button("Отменить заказ", new Rect(24f, 174f, 210f, 38f)) && Game.I.Jobs != null)
         {
-            Game.I.Jobs.ArriveAtStop();
-        }
-        if (UiKit.Button("Завершить заказ", new Rect(250f, 174f, 210f, 38f)) && Game.I.Jobs != null)
-        {
-            Game.I.Jobs.CompleteJob();
+            Game.I.Jobs.CancelJob();
         }
         if (Game.I.Jobs != null)
         {
-            UiKit.Label("Текущий заказ: " + Game.I.Jobs.CurrentJob + "   Пассажиры: " + Game.I.Jobs.Passengers,
+            UiKit.Label("Заказ: " + Game.I.Jobs.CurrentJob + "   Этап: " + Game.I.Jobs.Stage,
                 new Rect(24f, 232f, 460f, 28f), 17);
+            UiKit.Label("Пассажиры: " + Game.I.Jobs.Passengers, new Rect(24f, 264f, 460f, 28f), 17);
+            UiKit.Label(Game.I.Jobs.GetObjective(), new Rect(24f, 302f, 480f, 56f), 16, Color.yellow);
         }
     }
 
@@ -124,18 +128,34 @@ public sealed class PhoneUI : MonoBehaviour
 
     private void DrawShowroom()
     {
-        UiKit.Label("Автосалон AvtoDyadya", new Rect(24f, 82f, 400f, 28f), 20);
-        if (UiKit.Button("Аренда седана — 500 руб.", new Rect(24f, 126f, 300f, 38f)))
+        UiKit.Label("Автосалон AvtoDyadya — покупка машины", new Rect(24f, 82f, 450f, 28f), 20);
+        if (UiKit.Button("Седан — 500 руб.", new Rect(24f, 122f, 230f, 38f)))
         {
-            if (Buy("Аренда седана", 500f) && Game.I.World != null && Game.I.Player != null)
-            {
-                Game.I.World.SpawnCar(CarStyle.Sedan, Game.I.Player.transform.position + Game.I.Player.transform.forward * 5f);
-            }
+            PurchaseCar(CarStyle.Sedan, 500f);
         }
-        if (UiKit.Button("Страховка — 200 руб.", new Rect(24f, 178f, 300f, 38f)))
+        if (UiKit.Button("Спорткар — 900 руб.", new Rect(270f, 122f, 230f, 38f)))
         {
-            Buy("Страховка", 200f);
+            PurchaseCar(CarStyle.Sport, 900f);
         }
+        if (UiKit.Button("Внедорожник — 1100 руб.", new Rect(24f, 174f, 230f, 38f)))
+        {
+            PurchaseCar(CarStyle.Suv, 1100f);
+        }
+        if (UiKit.Button("Автобус — 1800 руб.", new Rect(270f, 174f, 230f, 38f)))
+        {
+            PurchaseCar(CarStyle.Bus, 1800f);
+        }
+        UiKit.Label("Купленная машина появится рядом. Подойдите и нажмите E.", new Rect(24f, 238f, 480f, 50f), 16);
+        UiKit.Label("В салоне доступен тест-драйв выставочных машин.", new Rect(24f, 296f, 480f, 28f), 16, Color.yellow);
+    }
+
+    private void PurchaseCar(CarStyle style, float price)
+    {
+        if (Game.I.World == null)
+        {
+            return;
+        }
+        Game.I.World.BuyCar(style, price);
     }
 
     private void DrawTuning()
@@ -165,9 +185,13 @@ public sealed class PhoneUI : MonoBehaviour
         {
             Game.I.Fsb.StartChase();
         }
-        if (UiKit.Button("Остановить машину", new Rect(260f, 126f, 240f, 38f)) && Game.I.Fsb != null)
+        if (UiKit.Button("Остановить машину (R)", new Rect(260f, 126f, 240f, 38f)) && Game.I.Fsb != null)
         {
-            Game.I.Fsb.TryStopVehicle();
+            Notify.Show("Подъедите к патрулю, сбросьте скорость и нажмите R.");
+            if (Game.I.Fsb != null)
+            {
+                Game.I.Fsb.TryStopVehicle();
+            }
         }
         if (Game.I.Fsb != null)
         {
@@ -178,7 +202,7 @@ public sealed class PhoneUI : MonoBehaviour
     private void DrawNotes()
     {
         UiKit.Label("Управление", new Rect(24f, 82f, 400f, 28f), 20);
-        UiKit.Label("WASD — ходьба, Shift — бег\nE — взаимодействие, выход, протокол\nF12 — телефон, ЛКМ — удар\nSpace — тормоз в машине, дрифт — Shift",
+        UiKit.Label("WASD — ходьба, Shift — бег\nE — действие / остановка / дверь\nQ — выйти из машины, R — протокол ФСБ\nF12 — телефон, ЛКМ — удар, RMB — камера\nSpace — тормоз, Shift — дрифт",
             new Rect(24f, 122f, 480f, 150f), 17);
         UiKit.Label("Вор по E даёт подсказки по ФСБ.", new Rect(24f, 290f, 440f, 28f), 16, Color.yellow);
     }
