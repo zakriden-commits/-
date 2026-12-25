@@ -87,6 +87,7 @@ namespace Ataginsk
         public void Earn(int amount, string reason)
         {
             Money += amount;
+            Sound.PlaySfx(Sfx.Money, 0.45f);
             if (Notify != null) Notify.Show("+" + amount + " ₽" + (string.IsNullOrEmpty(reason) ? "" : "  (" + reason + ")"), 3f, new Color(0.55f, 1f, 0.6f));
         }
 
@@ -94,10 +95,12 @@ namespace Ataginsk
         {
             if (Money < amount)
             {
+                Sound.PlaySfx(Sfx.Error, 0.4f);
                 if (Notify != null) Notify.Show("Недостаточно денег: нужно " + amount + " ₽", 3f, new Color(1f, 0.55f, 0.45f));
                 return false;
             }
             Money -= amount;
+            Sound.PlaySfx(Sfx.Buy, 0.5f);
             if (Notify != null) Notify.Show("Куплено: " + item + "  (-" + amount + " ₽)", 3f, new Color(1f, 0.9f, 0.5f));
             return true;
         }

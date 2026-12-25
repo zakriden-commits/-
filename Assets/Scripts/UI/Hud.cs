@@ -31,6 +31,7 @@ namespace Ataginsk
             DrawMoneyAndWanted(g);
             DrawJob(g);
             DrawSpeed(g);
+            DrawMinimap(g);
             DrawPrompt(g);
             DrawIntro(g);
             DrawJail(g);
@@ -149,6 +150,69 @@ namespace Ataginsk
             UiKit.Text(new Rect(x + 12f, y + 62f, w - 24f, 18f), "[Shift] дрифт · [Space] тормоз", 11, new Color(0.55f, 0.6f, 0.66f), TextAnchor.MiddleLeft);
             if (car.InDrift && car.SpeedKph > 25f)
                 UiKit.Text(new Rect(x - 120f, y + 60f, 110f, 22f), "ДРИФТ!", 16, UiKit.Accent2, TextAnchor.MiddleRight, FontStyle.Bold);
+        }
+
+        // ─────────────────────────────────────────────────────────── мини-карта
+
+        void DrawMinimap(Game g)
+        {
+            if (g.World == null || g.Player == null) return;
+
+            float size = 205f;
+            var r = new Rect(18f, Screen.height - size - 18f, size, size);
+            UiKit.Fill(r, new Color(0.05f, 0.06f, 0.08f, 0.72f));
+            UiKit.PanelBox(r, new Color(0f, 0f, 0f, 0f), new Color(0.30f, 0.35f, 0.42f, 0.95f));
+
+            const float half = 200f;
+            float sc = size / (half * 2f);
+            System.Func<Vector3, Vector2> map = p =>
+                new Vector2(r.x + (p.x + half) * sc, r.y + (half - p.z) * sc);
+
+            float[] coords = { -100f, 0f, 100f };
+            var roadColor = new Color(0.24f, 0.26f, 0.30f, 1f);
+            for (int i = 0; i < coords.Length; i++)
+            {
+                Vector2 v = map(new Vector3(coords[i], 0f, 0f));
+                UiKit.Fill(new Rect(v.x - 8f * sc, r.y + 1f, 16f * sc, size - 2f), roadColor);
+                UiKit.Fill(new Rect(r.x + 1f, v.y - 8f * sc, size - 2f, 16f * sc), roadColor);
+            }
+
+            System.Action<Vector3, Color, float> dot = (p, c, rad) =>
+            {
+                Vector2 v = map(p);
+                UiKit.Fill(new Rect(v.x - rad, v.y - rad, rad * 2f, rad * 2f), c);
+            };
+
+            dot(g.World.StationDoor, new Color(1f, 0.85f, 0.3f), 4.5f);   // вокзал
+            dot(g.World.FsbDoor, new Color(0.95f, 0.35f, 0.35f), 4f);     // ФСБ
+            dot(g.World.KpkDoor, new Color(0.7f, 0.35f, 0.35f), 3.5f);    // КПЗ
+            dot(g.World.ShopDoor, new Color(0.35f, 0.9f, 0.55f), 3.5f);   // 24/7
+            dot(g.World.DealerDoor, new Color(0.3f, 0.8f, 1f), 4f);       // AvtoDyadya
+            dot(g.World.TuningPoint, new Color(1f, 0.75f, 0.25f), 3.5f);  // тюнинг
+            dot(g.World.Hospital, new Color(0.95f, 0.95f, 0.95f), 3f);    // больница
+
+            if (g.Jobs != null && g.Jobs.HasObjective)
+            {
+                float pulse = 3.5f + Mathf.Sin(Time.time * 5f) * 1.5f;
+                dot(g.Jobs.ObjectivePos, new Color(0.25f, 0.95f, 1f), pulse);
+            }
+
+            if (g.Fsb != null && g.Wanted > 0)
+            {
+                var agents = g.Fsb.Agents;
+                for (int i = 0; i < agents.Count; i++)
+                    if (agents[i] != null) dot(agents[i].transform.position, new Color(1f, 0.25f, 0.25f), 2.5f);
+            }
+
+            Vector3 pp = g.Player.transform.position;
+            Vector2 pv = map(pp);
+            float yaw = (g.PlayerCar != null ? g.PlayerCar.transform.eulerAngles.y : g.Player.transform.eulerAngles.y) * Mathf.Deg2Rad;
+            Vector2 dir = new Vector2(Mathf.Sin(yaw), -Mathf.Cos(yaw));
+            UiKit.Fill(new Rect(pv.x + dir.x * 7f - 1.5f, pv.y + dir.y * 7f - 1.5f, 3f, 3f), Color.white);
+            UiKit.Fill(new Rect(pv.x - 3f, pv.y - 3f, 6f, 6f), new Color(0.95f, 0.98f, 1f));
+
+            UiKit.Text(new Rect(r.x, r.y - 20f, size, 18f), "АТАГИНСК · КАРТА", 12, UiKit.Dim, TextAnchor.MiddleLeft, FontStyle.Bold);
+            UiKit.Text(new Rect(r.xMax - 20f, r.y + 3f, 16f, 16f), "С", 11, UiKit.Dim, TextAnchor.MiddleCenter);
         }
 
         // ─────────────────────────────────────────────────────────── подсказки

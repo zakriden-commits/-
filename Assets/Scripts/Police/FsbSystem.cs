@@ -26,6 +26,8 @@ namespace Ataginsk
         public bool Arresting;
 
         readonly List<FsbAgent> agents = new List<FsbAgent>();
+        /// <summary>Список сотрудников (нужен мини-карте).</summary>
+        public IList<FsbAgent> Agents { get { return agents; } }
         readonly List<CarControl> cars = new List<CarControl>();
         WorldData world;
         System.Random rnd = new System.Random(777);
@@ -104,6 +106,7 @@ namespace Ataginsk
             chaseTimer = 0f;
             lostTimer = 0f;
             g.Notify.Show("ФСБ начали преследование!", 3.5f, new Color(1f, 0.35f, 0.35f));
+            Sound.PlaySfx(Sfx.Siren, 0.5f);
             g.Notify.Say("ФСБ по рации", "Всем постам: задержать нарушителя в районе вокзала.", 3.5f);
 
             for (int i = 0; i < agents.Count; i++)
@@ -402,9 +405,58 @@ namespace Ataginsk
             }, 2.6f);
             yield return new WaitForSeconds(8.2f);
 
-            g.Notify.Show("Вас везут в КПЗ...", 3f, new Color(0.8f, 0.85f, 1f));
+            // сажают в машину ФСБ и реально везут в КПЗ
+            CarControl transport = null;
+            for (int i = 0; i < cars.Count; i++)
+            {
+                if (cars[i] != null) { transport = cars[i]; break; }
+            }
+
+            if (transport != null)
+            {
+                if (agent != null)
+                {
+                    agent.InCar = true;
+                    if (agent.Body != null) agent.Body.SetVisible(false);
+                }
+                if (g.Player.Body != null) g.Player.Body.SetVisible(false);
+                if (g.Player.Cc != null) g.Player.Cc.enabled = false;
+
+                Vector3 drop = world != null ? world.KpkDoor : g.Player.transform.position;
+                var ai = transport.Ai;
+                if (ai != null)
+                {
+                    ai.Mode = AiMode.Traffic;
+                    ai.Route = new List<Vector3>();
+                    ai.Route.Add(drop + new Vector3(0f, 0f, 4f));
+                    ai.RouteIndex = 0;
+                    ai.Loop = false;
+                    ai.CruiseSpeed = 13f;
+                }
+                g.CutsceneFocus = transport.transform;
+                g.Notify.Show("Вас везут в КПЗ...", 4f, new Color(0.8f, 0.85f, 1f));
+                Sound.PlaySfx(Sfx.Siren, 0.4f);
+
+                float rideTime = 0f;
+                while (rideTime < 35f)
+                {
+                    rideTime += Time.deltaTime;
+                    g.Player.transform.position = transport.SeatPosition - Vector3.up * 0.15f;
+                    if (world != null && Vector3.Distance(transport.transform.position, world.KpkDoor) < 15f) break;
+                    yield return null;
+                }
+
+                if (g.Player.Body != null) g.Player.Body.SetVisible(true);
+                if (g.Player.Cc != null) g.Player.Cc.enabled = true;
+            }
+            else
+            {
+                g.Notify.Show("Вас везут в КПЗ...", 3f, new Color(0.8f, 0.85f, 1f));
+                yield return new WaitForSeconds(2f);
+            }
+
             if (g.Hud != null) g.Hud.FadeTo(1f);
-            yield return new WaitForSeconds(2.2f);
+            yield return new WaitForSeconds(1.8f);
 
             StandDown();
             g.Cinematic = false;

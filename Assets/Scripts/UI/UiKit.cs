@@ -110,6 +110,7 @@ namespace Ataginsk
             Text(r, label, size, enabled ? TextColor : Dim, TextAnchor.MiddleCenter);
             if (!enabled) return false;
             bool clicked = GUI.Button(r, GUIContent.none, GUIStyle.none);
+            if (clicked) Sound.PlaySfx(Sfx.Click, 0.35f);
             return clicked;
         }
 

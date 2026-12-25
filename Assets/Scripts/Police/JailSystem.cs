@@ -74,6 +74,8 @@ namespace Ataginsk
             if (g.Player != null)
             {
                 if (g.Player.InCar) g.Player.ExitCar(true);
+                if (g.Player.Cc != null) g.Player.Cc.enabled = true;
+                if (g.Player.Body != null) g.Player.Body.SetVisible(true);
                 g.Player.Teleport(world.KpkCell);
             }
             g.Notify.Show("Вы в КПЗ. Срок: 3 минуты. Поговорите с Вором — он подскажет.", 4.5f, new Color(0.9f, 0.9f, 1f));
@@ -89,6 +91,7 @@ namespace Ataginsk
             g.ClearWanted();
 
             if (g.Player != null && world != null) g.Player.Teleport(world.KpkRelease);
+            Sound.PlaySfx(Sfx.Door, 0.6f);
 
             int fine = Mathf.Min(g.Money, 1500);
             g.Money -= fine;

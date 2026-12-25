@@ -42,6 +42,7 @@ namespace Ataginsk
             g.Jobs = gameGo.AddComponent<JobSystem>();
             g.Fsb = gameGo.AddComponent<FsbSystem>();
             g.Jail = gameGo.AddComponent<JailSystem>();
+            gameGo.AddComponent<Sound>();
 
             var world = WorldBuilder.Build(gameGo.transform);
             g.World = world;

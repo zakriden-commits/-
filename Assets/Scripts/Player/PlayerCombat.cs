@@ -41,7 +41,8 @@ namespace Ataginsk
                 hitSomeone = true;
                 break;
             }
-            if (!hitSomeone && Game.I.Cam != null) Game.I.Cam.Shake(0.12f);
+            if (hitSomeone) Sound.PlaySfx(Sfx.Hit, 0.8f);
+            else if (Game.I.Cam != null) Game.I.Cam.Shake(0.12f);
         }
 
         void UseMedkit()
