@@ -12,7 +12,7 @@ public static class Art
         {
             if (font == null)
             {
-                font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             }
             return font;
         }
