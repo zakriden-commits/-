@@ -9,21 +9,39 @@ namespace Ataginsk
     public static class Tex
     {
         static Texture2D asphalt, asphaltN, concrete, concreteN, grass, metal, roof, shopFloor, dirt;
-        static Texture2D facadeA, facadeB, facadeC, facadeD;
+        static Texture2D facadeA, facadeB, facadeC, facadeD, brick, sand;
 
-        public static Texture2D Asphalt { get { if (asphalt == null) asphalt = BuildAsphalt(); return asphalt; } }
+        /// <summary>Текстуры высокого разрешения из Assets/Resources/Textures (2048², ~55 МБ).
+        /// Если файла нет — включается процедурная генерация, поэтому игра работает всегда.</summary>
+        static Texture2D LoadColor(string name, System.Func<Texture2D> fallback)
+        {
+            var t = Resources.Load<Texture2D>("Textures/" + name);
+            if (t != null)
+            {
+                t.wrapMode = TextureWrapMode.Repeat;
+                t.filterMode = FilterMode.Trilinear;
+                t.anisoLevel = 8;
+                return t;
+            }
+            return fallback();
+        }
+
+        public static Texture2D Asphalt { get { if (asphalt == null) asphalt = LoadColor("asphalt", BuildAsphalt); return asphalt; } }
         public static Texture2D AsphaltNormal { get { if (asphaltN == null) asphaltN = NormalFromHeight(Asphalt, 1.1f); return asphaltN; } }
-        public static Texture2D Concrete { get { if (concrete == null) concrete = BuildConcrete(); return concrete; } }
+        public static Texture2D Concrete { get { if (concrete == null) concrete = LoadColor("concrete", BuildConcrete); return concrete; } }
         public static Texture2D ConcreteNormal { get { if (concreteN == null) concreteN = NormalFromHeight(Concrete, 0.6f); return concreteN; } }
-        public static Texture2D Grass { get { if (grass == null) grass = BuildGrass(); return grass; } }
-        public static Texture2D Metal { get { if (metal == null) metal = BuildMetal(); return metal; } }
-        public static Texture2D Roof { get { if (roof == null) roof = BuildRoof(); return roof; } }
-        public static Texture2D ShopFloor { get { if (shopFloor == null) shopFloor = BuildShopFloor(); return shopFloor; } }
-        public static Texture2D Dirt { get { if (dirt == null) dirt = BuildDirt(); return dirt; } }
-        public static Texture2D FacadeA { get { if (facadeA == null) facadeA = BuildFacade(new Color(0.62f, 0.58f, 0.52f), 11, 0.55f); return facadeA; } }
-        public static Texture2D FacadeB { get { if (facadeB == null) facadeB = BuildFacade(new Color(0.45f, 0.42f, 0.40f), 23, 0.45f); return facadeB; } }
-        public static Texture2D FacadeC { get { if (facadeC == null) facadeC = BuildFacade(new Color(0.68f, 0.52f, 0.40f), 37, 0.62f); return facadeC; } }
-        public static Texture2D FacadeD { get { if (facadeD == null) facadeD = BuildFacade(new Color(0.36f, 0.38f, 0.41f), 51, 0.5f); return facadeD; } }
+        public static Texture2D Grass { get { if (grass == null) grass = LoadColor("grass", BuildGrass); return grass; } }
+        public static Texture2D Metal { get { if (metal == null) metal = LoadColor("metal", BuildMetal); return metal; } }
+        public static Texture2D Roof { get { if (roof == null) roof = LoadColor("roof", BuildRoof); return roof; } }
+        public static Texture2D ShopFloor { get { if (shopFloor == null) shopFloor = LoadColor("shopfloor", BuildShopFloor); return shopFloor; } }
+        public static Texture2D Dirt { get { if (dirt == null) dirt = LoadColor("dirt", BuildDirt); return dirt; } }
+        public static Texture2D Brick { get { if (brick == null) brick = LoadColor("brick", BuildConcrete); return brick; } }
+        public static Texture2D Sand { get { if (sand == null) sand = LoadColor("sand", BuildDirt); return sand; } }
+
+        public static Texture2D FacadeA { get { if (facadeA == null) facadeA = LoadColor("facadeA", () => BuildFacade(new Color(0.62f, 0.58f, 0.52f), 11, 0.55f)); return facadeA; } }
+        public static Texture2D FacadeB { get { if (facadeB == null) facadeB = LoadColor("facadeB", () => BuildFacade(new Color(0.45f, 0.42f, 0.40f), 23, 0.45f)); return facadeB; } }
+        public static Texture2D FacadeC { get { if (facadeC == null) facadeC = LoadColor("facadeC", () => BuildFacade(new Color(0.68f, 0.52f, 0.40f), 37, 0.62f)); return facadeC; } }
+        public static Texture2D FacadeD { get { if (facadeD == null) facadeD = LoadColor("facadeD", () => BuildFacade(new Color(0.36f, 0.38f, 0.41f), 51, 0.5f)); return facadeD; } }
 
         // ──────────────────────────────────────────────────────────────── примитивы
 
