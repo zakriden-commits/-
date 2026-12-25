@@ -20,8 +20,8 @@ public sealed class JailLocation : MonoBehaviour
     private void Build()
     {
         Root = transform;
-        Material concrete = LocationMaterials.Concrete();
-        Material floor = LocationMaterials.Floor();
+        Material concrete = LocationMaterials.AuthoredSurface("M_bathwall_D.jpg", new Color(0.72f, 0.75f, 0.76f, 1f), 3f, 3f);
+        Material floor = LocationMaterials.AuthoredSurface("M_bathfloor_D.jpg", Color.white, 4f, 4f);
         Material metal = LocationMaterials.Metal();
         MeshLib.Box("Cell_floor", new Vector3(8f, 0.16f, 7f), new Vector3(0f, -0.08f, 0f), floor, Root, true);
         MeshLib.Box("Cell_back", new Vector3(8f, 3.2f, 0.22f), new Vector3(0f, 1.6f, 3.4f), concrete, Root, true);
@@ -39,11 +39,24 @@ public sealed class JailLocation : MonoBehaviour
         frontCollision.transform.localPosition = new Vector3(0f, 1.6f, -3.35f);
         BoxCollider frontCollider = frontCollision.AddComponent<BoxCollider>();
         frontCollider.size = new Vector3(8f, 3.2f, 0.16f);
-        Transform bench = new GameObject("Cell_bench").transform;
-        bench.SetParent(Root, false);
-        bench.localPosition = new Vector3(0f, 0f, 1.8f);
-        StraxMaterialLibrary.SpawnModel("Props/bench", bench);
-        AddBoundsCollider(bench);
+        // Furnish the cell with the same authored props used by the apartment.
+        // The props are physical set dressing, not empty-room placeholders.
+        SpawnProp("Props/darkbench", new Vector3(0f, 0f, 2.65f), 180f, Vector3.one, true);
+        SpawnProp("Props/blanket", new Vector3(0f, 0.55f, 2.65f), 180f, new Vector3(0.95f, 1f, 0.95f), false);
+        SpawnProp("Props/pillow", new Vector3(-0.65f, 0.5f, 2.65f), 180f, new Vector3(0.9f, 0.9f, 0.9f), false);
+        SpawnProp("Props/toilet", new Vector3(3f, 0f, 2.45f), 180f, Vector3.one, true);
+        SpawnProp("Props/sink", new Vector3(-3.1f, 0f, 2.65f), 180f, Vector3.one, true);
+        SpawnProp("Props/table", new Vector3(-2.4f, 0f, -1.4f), 0f, new Vector3(0.65f, 0.78f, 0.65f), true);
+        SpawnProp("Props/chair", new Vector3(-2.4f, 0f, -0.65f), 0f, new Vector3(0.7f, 0.7f, 0.7f), true);
+        SpawnProp("Props/bowl", new Vector3(-2.4f, 0.75f, -1.4f), 0f, new Vector3(0.9f, 0.9f, 0.9f), false);
+        SpawnProp("Props/spoon", new Vector3(-2.15f, 0.75f, -1.3f), 40f, new Vector3(0.9f, 0.9f, 0.9f), false);
+        SpawnProp("Props/board", new Vector3(0f, 1.65f, 3.25f), 0f, Vector3.one, false);
+        SpawnProp("Props/clock", new Vector3(-2.8f, 1.8f, 3.25f), 0f, Vector3.one, false);
+        GameObject bulb = SpawnProp("Props/bulb", new Vector3(0f, 2.9f, 0f), 0f, new Vector3(1.2f, 1.2f, 1.2f), false);
+        if (bulb != null)
+        {
+            bulb.transform.localRotation = Quaternion.Euler(180f, 0f, 0f);
+        }
         CellPosition = Root.position + new Vector3(0f, 0.1f, 0.8f);
         ExitPosition = Root.position + new Vector3(0f, 0.1f, -5.2f);
 
@@ -73,28 +86,8 @@ public sealed class JailLocation : MonoBehaviour
         light.shadows = LightShadows.None;
     }
 
-    private static void AddBoundsCollider(Transform root)
+    private GameObject SpawnProp(string key, Vector3 localPosition, float yaw, Vector3 scale, bool addCollider)
     {
-        bool found = false;
-        Bounds bounds = new Bounds(root.position, Vector3.zero);
-        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
-        {
-            if (!found)
-            {
-                bounds = renderer.bounds;
-                found = true;
-            }
-            else
-            {
-                bounds.Encapsulate(renderer.bounds);
-            }
-        }
-        if (!found)
-        {
-            return;
-        }
-        BoxCollider collider = root.gameObject.AddComponent<BoxCollider>();
-        collider.center = root.InverseTransformPoint(bounds.center);
-        collider.size = bounds.size;
+        return LocationProps.Spawn(Root, key, localPosition, yaw, scale, addCollider);
     }
 }

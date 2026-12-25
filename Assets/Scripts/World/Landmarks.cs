@@ -38,6 +38,58 @@ public static class Landmarks
         Props.CreateLamp(parent, new Vector3(-4f, 0f, 10f));
         Props.CreateLamp(parent, new Vector3(4f, 0f, -10f));
         Props.CreateLamp(parent, new Vector3(-4f, 0f, -20f));
+        Props.CreateLamp(parent, new Vector3(4f, 0f, 25f));
+        Props.CreateLamp(parent, new Vector3(-4f, 0f, 35f));
+        Props.CreateLamp(parent, new Vector3(4f, 0f, -35f));
+        CreateStation(parent);
+        CreateStopFurniture(parent);
+    }
+
+    private static void CreateStation(Transform parent)
+    {
+        Material metal = LocationMaterials.Metal();
+        Material wood = LocationMaterials.Surface("wood", Color.white, 2f, 2f);
+        MeshLib.Box("Station_canopy", new Vector3(12f, 0.18f, 5f), new Vector3(0f, 3.25f, -17f), metal, parent);
+        MeshLib.Box("Station_canopy_trim", new Vector3(12.2f, 0.12f, 0.16f), new Vector3(0f, 3.12f, -19.45f), wood, parent);
+        for (int x = -1; x <= 1; x += 2)
+        {
+            for (int z = -1; z <= 1; z += 2)
+            {
+                MeshLib.Cylinder("Station_column_" + x + "_" + z, 0.09f, 3.15f,
+                    new Vector3(x * 5.5f, 1.575f, -17f + z * 2f), metal, parent);
+            }
+        }
+        LocationProps.Spawn(parent, "Props/bench", new Vector3(-6.7f, 0f, -17f), 90f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/bench", new Vector3(6.7f, 0f, -17f), -90f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/crate", new Vector3(-8f, 0f, -21f), 20f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/crate", new Vector3(8f, 0f, -21f), -15f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/plant", new Vector3(-8f, 0f, -13f), 0f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/plant", new Vector3(8f, 0f, -13f), 0f, Vector3.one, true);
+        Art.Label("АТАГИНСКИЙ ВОКЗАЛ", parent, new Vector3(0f, 2.75f, -19.56f), 36, Color.yellow);
+        Art.Label("ПРИБЫТИЕ · ОТПРАВЛЕНИЕ", parent, new Vector3(0f, 2.35f, -19.55f), 20, Color.white);
+        GameObject stationBulb = LocationProps.Spawn(parent, "Props/bulb", new Vector3(0f, 3.05f, -17f), 0f, new Vector3(1.2f, 1.2f, 1.2f), false);
+        if (stationBulb != null)
+        {
+            stationBulb.transform.localRotation = Quaternion.Euler(180f, 0f, 0f);
+        }
+    }
+
+    private static void CreateStopFurniture(Transform parent)
+    {
+        CreateStopCanopy(parent, "Bus", new Vector3(-6.5f, 0f, -5f));
+        CreateStopCanopy(parent, "Taxi", new Vector3(6.5f, 0f, 5f));
+        LocationProps.Spawn(parent, "Props/bench", new Vector3(-6.7f, 0f, -5f), 90f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/bench", new Vector3(6.7f, 0f, 5f), -90f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/plant", new Vector3(-8f, 0f, -7.5f), 0f, Vector3.one, true);
+        LocationProps.Spawn(parent, "Props/plant", new Vector3(8f, 0f, 7.5f), 0f, Vector3.one, true);
+    }
+
+    private static void CreateStopCanopy(Transform parent, string name, Vector3 center)
+    {
+        MeshLib.Box(name + "_canopy", new Vector3(3.2f, 0.14f, 3.2f),
+            center + new Vector3(0f, 2.8f, 0f), LocationMaterials.Metal(), parent);
+        MeshLib.Cylinder(name + "_column", 0.07f, 2.75f,
+            center + new Vector3(center.x < 0f ? -1.35f : 1.35f, 1.375f, 0f), LocationMaterials.Metal(), parent);
     }
 
     private static void AddStopInteraction(GameObject stop, JobType type)
