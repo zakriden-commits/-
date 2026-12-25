@@ -46,7 +46,7 @@ namespace Ataginsk
         void DrawHealth(Game g)
         {
             float x = 18f, y = 18f;
-            var panel = new Rect(x - 6f, y - 6f, 300f, 92f);
+            var panel = new Rect(x - 6f, y - 6f, 300f, 114f);
             UiKit.Fill(panel, new Color(0.04f, 0.05f, 0.07f, 0.55f));
 
             // сердце
@@ -73,6 +73,15 @@ namespace Ataginsk
 
             UiKit.IconPhone(new Rect(ix + 146f, iy, 14f, 20f), g.HasPhone ? new Color(0.3f, 0.35f, 0.4f) : new Color(0.2f, 0.2f, 0.22f), g.HasPhone ? new Color(0.4f, 0.85f, 1f) : new Color(0.25f, 0.25f, 0.28f));
             UiKit.Text(new Rect(ix + 164f, iy - 1f, 120f, 22f), g.HasPhone ? (g.HasSim ? "F12 телефон" : "нет SIM") : "нет телефона", 12, UiKit.Dim, TextAnchor.MiddleLeft);
+
+            // статус ФСБ рядом с полосой HP
+            int wanted = g.Wanted;
+            string fsbText = g.Chased ? "ФСБ: ПРЕСЛЕДУЮТ" : (wanted > 0 ? "ФСБ: розыск " + wanted + "/4" : "ФСБ: спокойно");
+            Color fsbColor = g.Chased ? new Color(1f, 0.35f, 0.35f)
+                           : wanted > 0 ? new Color(1f, 0.7f, 0.35f)
+                           : new Color(0.55f, 0.85f, 0.6f);
+            UiKit.Fill(new Rect(x, y + 70f, 4f, 16f), fsbColor);
+            UiKit.Text(new Rect(x + 10f, y + 68f, 270f, 20f), fsbText, 13, fsbColor, TextAnchor.MiddleLeft, FontStyle.Bold);
         }
 
         // ─────────────────────────────────────────────────────────── деньги и розыск

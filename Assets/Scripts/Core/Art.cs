@@ -249,6 +249,7 @@ namespace Ataginsk
         public static TextMesh Label(string text, Transform parent, Vector3 localPos, float heightMeters, Color color,
                                      Vector3? euler = null, TextAnchor anchor = TextAnchor.MiddleCenter)
         {
+            if (Font == null) return null;
             var go = new GameObject("Label_" + text);
             var t = go.transform;
             t.SetParent(parent, false);
