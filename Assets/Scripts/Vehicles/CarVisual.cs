@@ -35,7 +35,10 @@ namespace Ataginsk
             v.plateMat = Art.Mat(new Color(0.93f, 0.93f, 0.90f), 0f, 0.3f);
             v.interior = Art.Carpet(new Color(0.14f, 0.14f, 0.16f));
 
-            v.BuildBody(p);
+            // если в Assets/Resources/Models лежит настоящая модель (sedan.fbx и т.п.) — берём её
+            var modelKey = p.Style.ToString().ToLowerInvariant();
+            var external = ModelLibrary.Spawn(modelKey, v.Body, Vector3.zero, p.Length, v.paint);
+            if (external == null) v.BuildBody(p);
             if (p.IsTaxi) v.AddTaxiSign(p);
             if (p.IsPolice) v.AddLightbar(p);
             v.AddWheels(p);
