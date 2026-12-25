@@ -60,7 +60,7 @@ namespace Ataginsk
                 return;
             }
 
-            float dist = target - transform.position;
+            Vector3 dist = target - transform.position;
             dist.y = 0f;
             if (dist.magnitude < 0.8f)
             {

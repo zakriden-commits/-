@@ -34,7 +34,6 @@ namespace Ataginsk
         int lastTaxiTarget = -1;
 
         // автобус
-        float busWait;
 
         System.Random rnd = new System.Random(2024);
 
@@ -139,7 +138,6 @@ namespace Ataginsk
             BusStopIndex = 0;
             BusPassengers = 0;
             BoardingProgress = 0f;
-            busWait = 0f;
             HasObjective = false;
             if (marker != null) marker.Hide();
 
