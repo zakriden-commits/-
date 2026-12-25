@@ -10,11 +10,12 @@ public sealed class CameraRig : MonoBehaviour
     public float Height = 1.25f;
     public float Sensitivity = 2.4f;
 
-    private Camera camera;
+    // Keep a distinct name: Component.camera is inherited and would cause CS0108.
+    private Camera viewCamera;
 
     private void Awake()
     {
-        camera = Camera.main;
+        viewCamera = Camera.main;
     }
 
     private void LateUpdate()
@@ -23,11 +24,11 @@ public sealed class CameraRig : MonoBehaviour
         {
             return;
         }
-        if (camera == null)
+        if (viewCamera == null)
         {
-            camera = Camera.main;
+            viewCamera = Camera.main;
         }
-        if (camera == null)
+        if (viewCamera == null)
         {
             return;
         }
@@ -39,7 +40,7 @@ public sealed class CameraRig : MonoBehaviour
         Quaternion rotation = Quaternion.Euler(Pitch, Yaw, 0f);
         Vector3 focus = Target.position + Vector3.up * Height;
         Vector3 desired = focus + rotation * new Vector3(0f, 0.65f, -Distance);
-        camera.transform.position = Vector3.Lerp(camera.transform.position, desired, 1f - Mathf.Exp(-10f * Time.deltaTime));
-        camera.transform.rotation = Quaternion.LookRotation(focus - camera.transform.position, Vector3.up);
+        viewCamera.transform.position = Vector3.Lerp(viewCamera.transform.position, desired, 1f - Mathf.Exp(-10f * Time.deltaTime));
+        viewCamera.transform.rotation = Quaternion.LookRotation(focus - viewCamera.transform.position, Vector3.up);
     }
 }

@@ -93,6 +93,19 @@ problems, but do not verify Unity materials, avatar mapping, animation playback,
 foot contact or rendering performance. In particular, the humanoid preview does
 not sample the palette texture and is not a visual acceptance screenshot.
 
+## External Unity Safe Mode feedback
+
+The user opened the `Game/` project in Unity 2022.3.62f2 and supplied a Safe Mode
+console capture. The initial diagnostics were:
+
+- `WheelCollider` could not be found because `UnityEngine.VehiclesModule` was not
+  enabled (`CarControl.cs`, CS1069);
+- `CameraRig.camera` hid the inherited `Component.camera` member (CS0108).
+
+The manifest now includes `com.unity.modules.vehicles` `1.0.0`, and the private
+camera field is named `viewCamera`. These are source fixes only: the user must
+reimport/recompile the updated project to confirm that the console is clean.
+
 ## Unity acceptance still requiring a Unity 2022.3 installation
 
 The sandbox has no Unity Editor, C# compiler, or Windows x64 runtime. Therefore

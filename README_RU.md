@@ -7,6 +7,7 @@
 
 - Unity **2022.3.62f2 LTS**, Windows x64;
 - Built-in Render Pipeline;
+- встроенный модуль **Vehicles** (`com.unity.modules.vehicles`, уже указан в `Packages/manifest.json`);
 - старый Input Manager (`activeInputHandler = 0`);
 - встроенный шрифт через `Art.Label`/`TextMesh`, без TextMeshPro;
 - для повторной генерации моделей — Blender 4.5 Python или совместимый `bpy`.
