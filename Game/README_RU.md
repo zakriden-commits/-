@@ -7,7 +7,10 @@
 
 - Unity **2022.3.62f2 LTS**, Windows x64;
 - Built-in Render Pipeline;
-- встроенный модуль **Vehicles** (`com.unity.modules.vehicles`, уже указан в `Packages/manifest.json`);
+- встроенные модули **Vehicles** и **IMGUI** (`com.unity.modules.vehicles` и
+  `com.unity.modules.imgui`, уже указаны в `Packages/manifest.json`);
+- `TextMesh`/`Font` использует встроенный TextRendering API без отдельного
+  package `com.unity.modules.textrendering` (в Unity 2022.3 его нет);
 - старый Input Manager (`activeInputHandler = 0`);
 - встроенный шрифт через `Art.Label`/`TextMesh`, без TextMeshPro;
 - для повторной генерации моделей — Blender 4.5 Python или совместимый `bpy`.
@@ -95,5 +98,7 @@ Pipeline использует только Blender FBX/GLTF import/export. Он 
 ## Проверка
 
 Подробный отчёт и фактически выполненные проверки: [UNITY_REPORT.md](UNITY_REPORT.md).
-В этом sandbox Unity Editor отсутствует, поэтому Unity compile, пустая консоль,
-Play, скриншоты до/после и FPS ≥40 здесь не претендуют на подтверждение.
+Runtime C#-скрипты успешно скомпилированы в GitHub Actions против reference
+assemblies Unity **2022.3.62**. В этом sandbox Unity Editor отсутствует, поэтому
+Unity import, компиляция editor-скриптов, пустая консоль, Play, скриншоты
+до/после и FPS ≥40 здесь не претендуют на подтверждение.

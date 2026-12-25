@@ -93,8 +93,9 @@ against `UnityEngine.Modules` **2022.3.62** using `netstandard2.1`. The job
 finished with `conclusion: success` and no C# compiler errors:
 
 - Workflow: `.github/workflows/unity-compile.yml`
-- Run: https://github.com/zakriden-commits/-/actions/runs/51809090405
-- Commit checked: `33f5227b86debfd9e69089726d53e0e90f9e4b6b`
+- Run: https://github.com/zakriden-commits/-/actions/runs/51809527487
+- Runtime source checked at: `aa2be6db8a49d640d5a389158767deeb19554c9b`
+- The same run also passed the required Unity module manifest check.
 
 This is a real Roslyn/reference-assembly compile of the runtime code, but it is
 not a Unity Editor import, an editor-assembly compile, or a Play-mode test. The

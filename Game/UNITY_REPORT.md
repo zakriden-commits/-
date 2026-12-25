@@ -2,7 +2,9 @@
 
 Date: 2026-12-25  
 Branch: `arena/92e326e0-repo`  
-Status: assets prepared; Blender/static checks passed. **Unity import, C# compilation, Play mode and FPS acceptance are not run in this sandbox.**
+Status: assets prepared; Blender/static checks and the Unity 2022.3.62 runtime C#
+reference compile passed. **Unity Editor import, editor-script compilation, Play
+mode and FPS acceptance remain unverified.**
 
 ## What was produced
 
@@ -82,7 +84,23 @@ approximately `Z = +0.00194` (above the ground plane).
 
 A tree-sitter C# parse was run over all 31 Unity C# files, including the editor
 setup, after the latest `Sound.cs` and importer changes. Result: `ERRORS 0`.
-This is a syntax check, **not** a Unity compiler or Play-mode test.
+This is a syntax check, **not** a Unity Editor or Play-mode test.
+
+### Unity 2022.3 runtime C# reference compile
+
+A GitHub Actions job compiled all 30 runtime scripts under `Assets/Scripts/`
+against `UnityEngine.Modules` **2022.3.62** using `netstandard2.1`. The job
+finished with `conclusion: success` and no C# compiler errors:
+
+- Workflow: `.github/workflows/unity-compile.yml`
+- Run: https://github.com/zakriden-commits/-/actions/runs/51809527487
+- Runtime source checked at: `aa2be6db8a49d640d5a389158767deeb19554c9b`
+- The same run also passed the required Unity module manifest check.
+
+This is a real Roslyn/reference-assembly compile of the runtime code, but it is
+not a Unity Editor import, an editor-assembly compile, or a Play-mode test. The
+workflow remains in the repository to catch future runtime CS errors on this
+branch.
 
 ### Diagnostic mesh previews
 
@@ -95,16 +113,30 @@ not sample the palette texture and is not a visual acceptance screenshot.
 
 ## External Unity Safe Mode feedback
 
-The user opened the `Game/` project in Unity 2022.3.62f2 and supplied a Safe Mode
-console capture. The initial diagnostics were:
+The user opened the `Game/` project in Unity 2022.3.62f2 and supplied Safe Mode
+console captures. The fixes cover the complete reported set, not just the first
+screen of errors:
 
-- `WheelCollider` could not be found because `UnityEngine.VehiclesModule` was not
-  enabled (`CarControl.cs`, CS1069);
-- `CameraRig.camera` hid the inherited `Component.camera` member (CS0108).
+- Added `com.unity.modules.vehicles` `1.0.0` for `WheelCollider` (CS1069).
+- Added `com.unity.modules.imgui` `1.0.0` for `GUI`, `GUIStyle` and `GUIContent`
+  (CS0103/CS1069).
+- Kept `Font`, `TextMesh`, `TextAnchor` and `TextAlignment` on Unity's
+  TextRendering API. Do **not** add `com.unity.modules.textrendering` to the
+  Unity 2022.3 manifest: that package is not available in this Editor version
+  and would cause a package-resolution error.
+- Added `tools/unity_compile/check_manifest.py` and a CI step that checks the
+  required module dependencies in both project copies.
+- Renamed the private `CameraRig.camera` field to `viewCamera` (CS0108).
+- Removed `WheelCollider.targetCamber`; that member does not exist in Unity
+  2022.3 (CS1061). Zero camber needs no assignment; visual camber belongs on a
+  wheel `Transform` if requested later.
+- Replaced nonexistent `Color.darkGray` with an explicit RGBA color (CS1117).
+- Replaced `AssetDatabase.isScanning`, which is absent from the Unity 2022.3
+  API, with `EditorApplication.isUpdating`/`isCompiling` in the editor setup.
 
-The manifest now includes `com.unity.modules.vehicles` `1.0.0`, and the private
-camera field is named `viewCamera`. These are source fixes only: the user must
-reimport/recompile the updated project to confirm that the console is clean.
+The runtime reference compile described above passed after these changes. A full
+Unity Editor reimport and an empty-console check are still required for the
+editor assembly and imported assets.
 
 ## Unity acceptance still requiring a Unity 2022.3 installation
 
@@ -112,7 +144,7 @@ The sandbox has no Unity Editor, C# compiler, or Windows x64 runtime. Therefore
 the following are **not verified** and must not be reported as passed:
 
 - Unity import of every FBX and Humanoid avatar mapping;
-- C# compilation and an empty Unity console;
+- Unity Editor compilation of `Assets/Editor` and an empty console after reimport;
 - Play at the station, third-person camera, ten physical cars, braking/drift;
 - visual foot sliding, animation transitions, and accessory appearance in Unity;
 - taxi/bus jobs, F12 purchases, FSB/jail/thief flow end to end;
@@ -142,5 +174,6 @@ unavailable before re-importing the copied FBX files; relative FBX texture
 references must resolve inside the workspace.
 
 The final preparation run completed with zero export warnings/errors. The
-portable re-import audit and the syntax audit described above are the checks
-that were actually run here.
+portable re-import audit, syntax audit, and Unity 2022.3.62 runtime reference
+compile described above are the checks that were actually run. Editor import,
+editor compilation, and Play-mode acceptance remain outstanding.
