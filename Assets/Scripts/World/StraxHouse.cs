@@ -199,10 +199,11 @@ public sealed class StraxHouse : MonoBehaviour
         AddWall("dE", -2.9f, -2.8f, 6.7f, 9.5f);
         AddWall("dN", -6.4f, -2.9f, 9.4f, 9.5f);
         AddWall("N2", 3.45f, 4.4f, 3.0f, 3.1f);
-        AddWall("stW", -5.9f, -5.8f, -6.45f, -3.0f);
-        AddWall("stE", 6.2f, 6.3f, -6.55f, -3.0f);
+        AddSolid("N2_header", new Vector3(2.65f, 2.05f, 3.0f), new Vector3(3.45f, 2.7f, 3.1f));
+        AddSolid("stW", new Vector3(-5.9f, 0f, -6.45f), new Vector3(-5.8f, 3.6f, -3.0f));
+        AddSolid("stE", new Vector3(6.2f, 0f, -6.55f), new Vector3(6.3f, 3.6f, -3.0f));
         AddWall("lbN", 3.6f, 6.2f, -3.1f, -3.0f);
-        AddWall("stN", -5.8f, -4.3f, -3.1f, -3.0f);
+        AddSolid("stN", new Vector3(-5.8f, 0f, -3.1f), new Vector3(-4.3f, 3.6f, -3.0f));
         AddWall("nbL", -5.8f, -0.55f, -6.55f, -6.45f);
         AddWall("nbR", 0.35f, 6.2f, -6.55f, -6.45f);
         AddWall("stairs_left", -5.9f, -5.8f, -6.45f, -3.9f);
