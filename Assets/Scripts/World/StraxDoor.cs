@@ -4,6 +4,7 @@ using UnityEngine;
 public sealed class StraxDoor : MonoBehaviour
 {
     public Transform Leaf;
+    public Transform Hinge;
     public Collider LeafCollider;
     public bool IsOpen { get; private set; }
     public float OpenAngle = 95f;
@@ -20,14 +21,15 @@ public sealed class StraxDoor : MonoBehaviour
         return Quaternion.AngleAxis(angle, Vector3.up) * closed;
     }
 
-    public void Configure(Transform leaf, Collider leafCollider, float angle = 95f)
+    public void Configure(Transform leaf, Collider leafCollider, float angle = 95f, Transform hinge = null)
     {
         Leaf = leaf;
+        Hinge = hinge != null ? hinge : leaf;
         LeafCollider = leafCollider;
         OpenAngle = angle;
-        if (Leaf != null)
+        if (Hinge != null)
         {
-            closedRotation = Leaf.rotation;
+            closedRotation = Hinge.rotation;
         }
         configured = true;
         IsOpen = false;
@@ -39,12 +41,12 @@ public sealed class StraxDoor : MonoBehaviour
 
     public void Toggle()
     {
-        if (!configured || Leaf == null)
+        if (!configured || Hinge == null)
         {
             return;
         }
         IsOpen = !IsOpen;
-        Leaf.rotation = HingeRotation(closedRotation, IsOpen ? OpenAngle : 0f);
+        Hinge.rotation = HingeRotation(closedRotation, IsOpen ? OpenAngle : 0f);
         if (LeafCollider != null)
         {
             // Keeping the leaf collider enabled while it swings would make the

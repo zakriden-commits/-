@@ -292,7 +292,14 @@ public sealed class StraxHouse : MonoBehaviour
         }
         StraxDoor door = holder.gameObject.AddComponent<StraxDoor>();
         float angle = id == "FrontDoor" ? -100f : id == "PantryDoor" ? 100f : id == "NeighborDoor" ? -96f : -95f;
-        door.Configure(leaf, leafCollider, angle);
+        // The Door parent contains the leaf, handle, peephole and hinges;
+        // rotate that assembly rather than leaving the fittings behind.
+        Transform hinge = leaf;
+        if (leaf != holder && leaf.parent != null && leaf.parent != Root)
+        {
+            hinge = leaf.parent;
+        }
+        door.Configure(leaf, leafCollider, angle, hinge);
         Doors.Add(door);
         AddInteraction(holder, id == "FrontDoor" ? "E — открыть/закрыть дверь" : "E — дверь", 2.4f,
             delegate { door.Toggle(); });
