@@ -153,7 +153,8 @@ public sealed class CarControl : MonoBehaviour
                 targetPosition = 0f
             };
             wheel.mass = Profile.Style == CarStyle.Bus ? 80f : 25f;
-            wheel.targetCamber = 0f;
+            // WheelCollider has no targetCamber/camber API in Unity 2022.3.
+            // Visual camber, when needed, belongs on the wheel Transform.
             SetFriction(wheel, true, 2.4f, 1.0f);
             SetFriction(wheel, false, 2.8f, 1.2f);
         }

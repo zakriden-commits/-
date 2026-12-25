@@ -38,7 +38,7 @@ public static class Props
         var root = new GameObject("Street_lamp");
         root.transform.SetParent(parent, false);
         root.transform.position = position;
-        MeshLib.Cylinder("Pole", 0.07f, 4.5f, new Vector3(0f, 2.25f, 0f), Art.Solid(Color.darkGray), root.transform);
+        MeshLib.Cylinder("Pole", 0.07f, 4.5f, new Vector3(0f, 2.25f, 0f), Art.Solid(new Color(0.25f, 0.25f, 0.25f, 1f)), root.transform);
         MeshLib.Sphere("Lamp", 0.18f, new Vector3(0f, 4.5f, 0f), Art.Solid(Color.yellow), root.transform);
         return root;
     }

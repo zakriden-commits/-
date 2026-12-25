@@ -18,6 +18,8 @@ coverage/
 [Ll]ogs/
 [Uu]serSettings/
 *.csproj
+# Keep the reproducible Unity reference-assembly compile check under version control.
+!tools/unity_compile/UnityCompile.csproj
 *.sln
 *.userprefs
 

@@ -1,0 +1,22 @@
+name: Unity 2022.3 compile check
+
+on:
+  push:
+    branches: ["arena/92e326e0-repo"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Compile Unity runtime scripts
+        run: dotnet build tools/unity_compile/UnityCompile.csproj --configuration Release
