@@ -29,7 +29,7 @@ public static class Props
             }
         }
         MeshLib.Box("Roof", new Vector3(length * 0.78f, 0.35f, length * 1.05f),
-            new Vector3(0f, 12.1f, 0f), Art.Solid(Color.darkGray), root.transform);
+            new Vector3(0f, 12.1f, 0f), Art.Solid(new Color(0.25f, 0.25f, 0.25f, 1f)), root.transform);
         return root;
     }
 
