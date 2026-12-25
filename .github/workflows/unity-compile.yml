@@ -18,6 +18,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
+      - name: Check required Unity modules
+        run: python3 tools/unity_compile/check_manifest.py
       - name: Compile Unity runtime scripts
         run: |
           set +e
