@@ -223,6 +223,37 @@ namespace Ataginsk
             return go;
         }
 
+        /// <summary>Гладкая капсула — основной строительный блок персонажей (без «кубиков»).</summary>
+        public static GameObject Capsule(string name, Transform parent, Vector3 localPos, float radius, float height,
+                                         Material mat, bool collider = false, Vector3? scale = null)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            go.name = name;
+            var tr = go.transform;
+            tr.SetParent(parent, false);
+            tr.localPosition = localPos;
+            tr.localScale = new Vector3(radius * 2f, Mathf.Max(0.02f, height * 0.5f), radius * 2f);
+            if (scale.HasValue) tr.localScale = Vector3.Scale(tr.localScale, scale.Value);
+            var mr = go.GetComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            if (!collider) KillCollider(go);
+            return go;
+        }
+
+        /// <summary>Сплюснутая сфера — голова, плечи, кулаки.</summary>
+        public static GameObject Blob(string name, Transform parent, Vector3 localPos, Vector3 size, Material mat, bool collider = false)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            go.name = name;
+            var tr = go.transform;
+            tr.SetParent(parent, false);
+            tr.localPosition = localPos;
+            tr.localScale = size;
+            go.GetComponent<MeshRenderer>().sharedMaterial = mat;
+            if (!collider) KillCollider(go);
+            return go;
+        }
+
         public static GameObject Quad(string name, Transform parent, Vector3 localPos, Vector2 size, Material mat, Vector3 euler)
         {
             var go = GameObject.CreatePrimitive(PrimitiveType.Quad);

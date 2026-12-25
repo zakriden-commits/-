@@ -152,6 +152,8 @@ namespace Ataginsk
             rig.Yaw = 0f;
             g.Cam = rig;
 
+            if (cam.GetComponent<PostFx>() == null) cam.gameObject.AddComponent<PostFx>();
+
             cam.transform.position = world.PlayerSpawn + new Vector3(0f, 3f, -6f);
             cam.transform.rotation = Quaternion.Euler(10f, 0f, 0f);
         }
