@@ -10,6 +10,19 @@ namespace Ataginsk
     {
         public static bool Built;
 
+        /// <summary>Один упавший шаг не должен оставлять игрока в пустой сцене.</summary>
+        public static void Safe(string step, System.Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError("[Атагинск] Сбой на шаге «" + step + "» — район продолжит собираться.\n" + e);
+            }
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void AutoBoot()
         {
@@ -31,7 +44,7 @@ namespace Ataginsk
             Application.targetFrameRate = 60;
             Physics.gravity = new Vector3(0f, -20f, 0f);
 
-            SetupEnvironment();
+            Safe("окружение", SetupEnvironment);
             Camera cam = SetupCamera();
 
             var gameGo = new GameObject("Game");
@@ -44,19 +57,25 @@ namespace Ataginsk
             g.Jail = gameGo.AddComponent<JailSystem>();
             gameGo.AddComponent<Sound>();
 
-            var world = WorldBuilder.Build(gameGo.transform);
+            WorldData world = null;
+            Safe("район", () => { world = WorldBuilder.Build(gameGo.transform); });
             g.World = world;
+            if (world == null)
+            {
+                Debug.LogError("[Атагинск] Район не построен — смотрите ошибку выше.");
+                return;
+            }
 
-            BuildPlayer(g, world);
-            BuildCameras(g, cam, world);
-            SpawnJobsVehicles(g, world);
-            g.Fsb.Setup(world);
-            g.Jail.Setup(world);
-            g.Jobs.Setup(world);
-            SpawnPedestrians(world);
-            SpawnTraffic(world);
+            Safe("игрок", () => BuildPlayer(g, world));
+            Safe("камера", () => BuildCameras(g, cam, world));
+            Safe("техника", () => SpawnJobsVehicles(g, world));
+            Safe("ФСБ", () => g.Fsb.Setup(world));
+            Safe("КПЗ", () => g.Jail.Setup(world));
+            Safe("работы", () => g.Jobs.Setup(world));
+            Safe("пешеходы", () => SpawnPedestrians(world));
+            Safe("трафик", () => SpawnTraffic(world));
 
-            Intro(g, world);
+            Safe("вступление", () => Intro(g, world));
         }
 
         // ─────────────────────────────────────────────────────────── окружение

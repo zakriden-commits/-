@@ -27,9 +27,31 @@ namespace Ataginsk
         }
 
         public static Texture2D Asphalt { get { if (asphalt == null) asphalt = LoadColor("asphalt", BuildAsphalt); return asphalt; } }
-        public static Texture2D AsphaltNormal { get { if (asphaltN == null) asphaltN = NormalFromHeight(Asphalt, 1.1f); return asphaltN; } }
+        public static Texture2D AsphaltNormal
+        {
+            get
+            {
+                if (asphaltN == null)
+                {
+                    asphaltN = NormalFromHeight(Asphalt, 1.1f);
+                    if (asphaltN == null) asphaltN = NormalFromHeight(BuildAsphalt(), 1.1f);
+                }
+                return asphaltN;
+            }
+        }
         public static Texture2D Concrete { get { if (concrete == null) concrete = LoadColor("concrete", BuildConcrete); return concrete; } }
-        public static Texture2D ConcreteNormal { get { if (concreteN == null) concreteN = NormalFromHeight(Concrete, 0.6f); return concreteN; } }
+        public static Texture2D ConcreteNormal
+        {
+            get
+            {
+                if (concreteN == null)
+                {
+                    concreteN = NormalFromHeight(Concrete, 0.6f);
+                    if (concreteN == null) concreteN = NormalFromHeight(BuildConcrete(), 0.6f);
+                }
+                return concreteN;
+            }
+        }
         public static Texture2D Grass { get { if (grass == null) grass = LoadColor("grass", BuildGrass); return grass; } }
         public static Texture2D Metal { get { if (metal == null) metal = LoadColor("metal", BuildMetal); return metal; } }
         public static Texture2D Roof { get { if (roof == null) roof = LoadColor("roof", BuildRoof); return roof; } }
@@ -255,8 +277,13 @@ namespace Ataginsk
         /// <summary>Карта нормалей из яркости — даёт объём на асфальте и бетоне в Built-in RP.</summary>
         public static Texture2D NormalFromHeight(Texture2D src, float strength)
         {
+            if (src == null) return null;
+
+            Color32[] px;
+            try { px = src.GetPixels32(); }
+            catch { return null; }   // текстура загружена из файла и не Read/Write
+
             int w = src.width, h = src.height;
-            var px = src.GetPixels32();
             var outPx = new Color32[w * h];
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
