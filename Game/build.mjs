@@ -24,6 +24,11 @@ async function copyStatic() {
   for (const f of await readdir('icons')) {
     await cp(path.join('icons', f), path.join('dist/icons', f));
   }
+  // Keep downloaded GLB assets next to the bundled game.  They are local
+  // files, not runtime CDN dependencies, so the PWA also works offline.
+  for (const f of await readdir('public')) {
+    await cp(path.join('public', f), path.join('dist', f), { recursive: true });
+  }
 }
 
 if (watch) {

@@ -1,9 +1,14 @@
 /* IslamWork service worker — cache-first so the game boots offline. */
-const CACHE = 'islamwork-v4';
+const CACHE = 'islamwork-v5';
 const ASSETS = [
   './', './index.html', './game.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-1024.png',
   './icons/apple-touch-icon.png', './icons/favicon.png',
+  // The realistic models are local runtime dependencies, not optional CDN
+  // assets. Precache them so a first offline launch retains the same scene.
+  './models/apartment_block.glb', './models/house_playable.glb',
+  './models/kampung_house.glb', './models/people-f.glb',
+  './models/people-m.glb', './models/shophouse.glb', './models/traffic_light.glb',
 ];
 
 self.addEventListener('install', (e) => {

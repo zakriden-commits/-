@@ -198,7 +198,7 @@ export class NPC {
     this.object.position.copy(this.pos);
     this.humanoid.faceYaw(this.yaw);
     this.humanoid.lookTarget.x = damp(this.humanoid.lookTarget.x, this.headYaw, 4, dt);
-    this.humanoid.update(dt, speedNow, crouch, t);
+    this.humanoid.update(dt, speedNow, crouch, t, this.state === NPC_STATE.CHASE);
     if (speedNow > 0.3) {
       this.footstepTimer -= dt;
       if (this.footstepTimer <= 0) {

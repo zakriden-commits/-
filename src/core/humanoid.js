@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { rbox, box, cyl, sphere, mesh } from './props.js';
 import { clamp, damp, makeRng, randRange } from './util.js';
+import { RealisticHumanoid } from './realistic-humanoid.js';
 
 /**
  * A rigged low-poly human with rounded limbs, a proper face and a small
@@ -10,6 +11,11 @@ import { clamp, damp, makeRng, randRange } from './util.js';
  */
 export class Humanoid {
   constructor(assets, opts = {}) {
+    // Keep the procedural implementation as a failure fallback, but use the
+    // downloaded skinned MakeHuman models whenever the real assets are ready.
+    if (assets.realisticCharacters?.ready) {
+      return new RealisticHumanoid(assets, opts);
+    }
     const {
       skin = 0xc99a72, shirt = 0x3f6f8a, pants = 0x2a3242, shoes = 0x1a1a1d,
       hair = 0x2a1f16, hairStyle = 'short', beard = false, height = 1.0, kind = 'adult', apron = null, hat = null,

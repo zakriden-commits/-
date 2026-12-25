@@ -63,8 +63,10 @@ class Game {
     this.flags = {};
     this.state = 'title';
     this.time = 0;
-    // A balanced, sharper profile is the default; Fast remains available in Pause.
-    this.quality = 'high';
+    // Touch devices default to the direct-render profile; the sharper
+    // post-processed profile remains available in Pause.
+    this.quality = isTouch ? 'low' : 'high';
+    this.usePost = this.quality !== 'low';
     this.muted = false;
     this.difficultyId = 'medium';
     this.difficulty = getDifficulty(this.difficultyId);
@@ -94,6 +96,7 @@ class Game {
     const fill = document.getElementById('loadFill');
     const label = document.getElementById('loadLabel');
     const steps = [
+      ['МОДЕЛИ', () => this.assets.loadRealisticModels()],
       ['ДОМ', () => this._buildWorld()],
       ['СВЕТ', () => this._buildLighting()],
       ['ЭФФЕКТЫ', () => this._buildPost()],
@@ -103,7 +106,7 @@ class Game {
       label.textContent = name;
       fill.style.width = `${10 + (i / steps.length) * 80}%`;
       await new Promise((r) => setTimeout(r, 30));
-      fn();
+      await fn();
     }
     fill.style.width = '100%';
     await new Promise((r) => setTimeout(r, 220));
@@ -569,6 +572,7 @@ class Game {
   setQuality(q) {
     this.quality = q;
     const low = q === 'low';
+    this.usePost = !low;
     const dprCap = low ? (isTouch ? 1.0 : 1.25) : (isTouch ? 1.5 : 2);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
     this.composer?.setPixelRatio(this.renderer.getPixelRatio());
@@ -798,6 +802,7 @@ class Game {
     const dtRaw = this.clock.getDelta();
     const dt = Math.min(dtRaw, 0.05);
     this.time += dt;
+    for (const light of this.street?.trafficLights || []) light.update(dt);
 
     if (this.state === 'playing' || this.state === 'intro' || this.state === 'caught') {
       this._updatePlaying(dt);
@@ -808,7 +813,8 @@ class Game {
       this._updateIdle(dt);
     }
 
-    if (this.composer) this.composer.render();
+    if (this.composer && this.usePost !== false) this.composer.render();
+    else this.renderer.render(this.scene, this.camera);
   }
 
   _updateIdle(dt) {

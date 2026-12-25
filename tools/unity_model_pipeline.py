@@ -131,7 +131,11 @@ def prepare_image_files(output_dir: Path, asset_name: str) -> None:
             continue
         safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", image.name)
         if not safe.lower().endswith((".png", ".jpg", ".jpeg")):
-            safe += ".png"
+            # GLB images often have no filename extension.  Preserve the
+            # actual encoded bytes: writing a JPEG payload with a .png suffix
+            # makes Unity's texture importer choose the wrong decoder.
+            extension = ".jpg" if image.file_format == "JPEG" else ".png"
+            safe += extension
         # Unity also searches parent Textures folders.  Prefixing the asset
         # makes the filename unique even if a importer ignores the subfolder.
         safe = safe_asset + "_" + safe
@@ -159,7 +163,7 @@ def prepare_image_files(output_dir: Path, asset_name: str) -> None:
             image.filepath_raw = str(target)
 
 
-def export_fbx(path: Path, objects, animated: bool = False) -> None:
+def export_fbx(path: Path, objects, animated: bool = False, all_bones: bool = True, simplify: float = 0.0) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     prepare_image_files(path.parent, path.stem)
     select_only(objects)
@@ -195,12 +199,12 @@ def export_fbx(path: Path, objects, animated: bool = False) -> None:
             primary_bone_axis="Y",
             secondary_bone_axis="X",
             bake_anim=animated,
-            bake_anim_use_all_bones=True,
+            bake_anim_use_all_bones=all_bones,
             bake_anim_use_nla_strips=animated,
             bake_anim_use_all_actions=False,
             bake_anim_force_startend_keying=True,
             bake_anim_step=1.0,
-            bake_anim_simplify_factor=0.0,
+            bake_anim_simplify_factor=simplify,
             path_mode="RELATIVE",
             embed_textures=False,
             use_tspace=True,

@@ -16,8 +16,10 @@ public enum HumanoidVariant
 /// </summary>
 public sealed class Humanoid : MonoBehaviour
 {
-    private const float WalkNominalSpeed = 1.35f;
-    private const float RunNominalSpeed = 3.8f;
+    // Measured stance speeds of the retargeted source takes. Playback rate,
+    // rather than gameplay velocity, is adjusted to keep feet from sliding.
+    private const float WalkNominalSpeed = 1.0f;
+    private const float RunNominalSpeed = 9.5f;
     private const float PunchDuration = 0.45f;
 
     public float Speed;
@@ -487,7 +489,7 @@ public sealed class Humanoid : MonoBehaviour
             }
             return;
         }
-        string desired = PunchTime > 0f ? "punch" : Speed > 4.5f && Running ? "run" : Speed > 0.15f ? "walk" : "idle";
+        string desired = PunchTime > 0f ? "punch" : Running && Speed > 0.15f ? "run" : Speed > 0.15f ? "walk" : "idle";
         if (desired != currentState)
         {
             PlayState(desired);
@@ -550,7 +552,7 @@ public sealed class Humanoid : MonoBehaviour
         }
         else if (currentState == "run")
         {
-            target = Mathf.Clamp(Mathf.Abs(Speed) / RunNominalSpeed, 0.65f, 3f);
+            target = Mathf.Clamp(Mathf.Abs(Speed) / RunNominalSpeed, 0.2f, 1.8f);
         }
         else if (currentState == "punch")
         {

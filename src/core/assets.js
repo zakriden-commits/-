@@ -1,4 +1,6 @@
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { prepareBase } from './realistic-humanoid.js';
 import {
   wallpaperTexture, plasterTexture, woodFloorTexture, tileFloorTexture, concreteTexture,
   asphaltTexture, sidewalkTexture, brickTexture, grassTexture, roofTileTexture,
@@ -15,6 +17,8 @@ export class Assets {
     this.aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
     this.tex = {};
     this.mat = {};
+    this.models = {};
+    this.realisticCharacters = null;
     this._build();
   }
 
@@ -90,6 +94,45 @@ export class Assets {
     M.tarp = new THREE.MeshStandardMaterial({ color: 0x2f4b56, roughness: 0.9, side: THREE.DoubleSide });
     M.productAtlas = new THREE.MeshStandardMaterial({ map: T.productAtlas, roughness: 0.55 });
     M.skinDark = new THREE.MeshStandardMaterial({ color: 0x8a5a3c, roughness: 0.75 });
+  }
+
+  /**
+   * Load the local, licensed realistic assets before constructing the world.
+   * A failed optional request is reported and leaves the procedural fallback
+   * available; it never turns into an unhandled boot rejection.
+   */
+  async loadRealisticModels(base = './models/') {
+    const loader = new GLTFLoader();
+    const load = async (key, filename) => {
+      try {
+        const gltf = await loader.loadAsync(base + filename);
+        this.models[key] = gltf;
+        return gltf;
+      } catch (error) {
+        console.warn(`Realistic asset ${filename} could not be loaded:`, error?.message || error);
+        return null;
+      }
+    };
+    const [male, female, trafficLight, house, shop, apartment, housePlayable] = await Promise.all([
+      load('peopleM', 'people-m.glb'),
+      load('peopleF', 'people-f.glb'),
+      load('trafficLight', 'traffic_light.glb'),
+      load('house', 'kampung_house.glb'),
+      load('shop', 'shophouse.glb'),
+      load('apartment', 'apartment_block.glb'),
+      load('housePlayable', 'house_playable.glb'),
+    ]);
+    this.realisticCharacters = {
+      ready: Boolean(male || female),
+      m: male ? prepareBase(male, 'm') : null,
+      f: female ? prepareBase(female, 'f') : null,
+    };
+    this.models.trafficLight = trafficLight;
+    this.models.house = house;
+    this.models.shop = shop;
+    this.models.apartment = apartment;
+    this.models.housePlayable = housePlayable;
+    return this.realisticCharacters;
   }
 
   /** UV cell (u0,v0,u1,v1) for a product kind in the atlas. */

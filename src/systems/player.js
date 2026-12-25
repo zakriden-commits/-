@@ -370,6 +370,6 @@ export class Player {
 
     this.body.root.position.copy(this.position);
     this.body.faceYaw(this.yaw + Math.PI);
-    this.body.update(dt, realSpeed, this.crouch, t);
+    this.body.update(dt, realSpeed, this.crouch, t, this.isSprinting);
   }
 }

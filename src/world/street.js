@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mesh, box, rbox, cyl, sphere, makeStreetLamp, makeCar, makeTrashBin, makeWindowLit, makeCrate } from '../core/props.js';
 import { floorPatch, grungeDecal } from './common.js';
 import { makeRng, randRange } from '../core/util.js';
+import { addRealisticWorld, hasRealisticWorld } from './realistic-world.js';
 
 /**
  * The street between the house (z = +2) and the shop (z = -26 on the far
@@ -19,6 +20,7 @@ export function buildStreet(scene, assets, colliders, lights, opts = {}) {
   const group = new THREE.Group();
   group.name = 'street';
   scene.add(group);
+  const useRealistic = hasRealisticWorld(assets);
 
   const ROAD = { z0: 4, z1: 12, x0: -40, x1: 40 };
 
@@ -60,7 +62,7 @@ export function buildStreet(scene, assets, colliders, lights, opts = {}) {
   /* ----------------------- facades across ---------------------- */
   // opposite side of the street (south of the house) — closed shop fronts
   const southFacade = new THREE.Group();
-  for (let i = 0; i < 11; i++) {
+  if (!useRealistic) for (let i = 0; i < 11; i++) {
     const w = randRange(R, 4, 6.5);
     const h = randRange(R, 6, 11);
     const x = -36 + i * 7.2;
@@ -95,11 +97,14 @@ export function buildStreet(scene, assets, colliders, lights, opts = {}) {
     group.add(g);
     return g;
   };
-  houseFacade(-10.5, 7, assets.mat.brick);
-  houseFacade(10.5, 8, assets.mat.concrete);
-  houseFacade(-18, 6, assets.mat.plaster);
-  houseFacade(21.5, 7, assets.mat.brick);
-  houseFacade(-28, 7, assets.mat.concrete);
+  if (!useRealistic) {
+    houseFacade(-10.5, 7, assets.mat.brick);
+    houseFacade(10.5, 8, assets.mat.concrete);
+    houseFacade(-18, 6, assets.mat.plaster);
+    houseFacade(21.5, 7, assets.mat.brick);
+    houseFacade(-28, 7, assets.mat.concrete);
+  }
+  const realisticWorld = addRealisticWorld(group, assets, colliders);
 
   /* ----------------------- town furniture ----------------------- */
   // A lit bus shelter and benches continue the sidewalk beyond the shop.
@@ -233,5 +238,5 @@ export function buildStreet(scene, assets, colliders, lights, opts = {}) {
   grungeDecal(scene, 5.5, 1.6, 1.98, 0, 2.0, 1.4, 33);
   grungeDecal(scene, -8.4, 1.4, 1.98, 0, 1.6, 1.2, 44);
 
-  return { group, ROAD, lampPositions, facadeZ: 14, policeCar, policeCollider };
+  return { group, ROAD, lampPositions, facadeZ: 14, policeCar, policeCollider, ...realisticWorld };
 }
