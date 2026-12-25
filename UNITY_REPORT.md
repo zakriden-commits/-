@@ -95,6 +95,37 @@ On a Unity 2022.3 workstation, open the project, run **Ataginsk → Setup models
 
 The earlier report recorded a successful Roslyn reference compile against Unity 2022.3.62 runtime modules at commit `aa2be6d`, plus Safe Mode fixes for vehicle/imgui modules, camera naming, camber, color, and editor API usage. That compile predates the current realistic-asset and font changes and is not current Editor acceptance. The workflow remains in the repository for future compile checks.
 
+## Import and vehicle correction pass — 2026-12-25
+
+The latest working-tree pass addresses two source-level causes visible in the
+supplied Unity screenshots, without claiming an Editor/Play Mode pass:
+
+- `AtaginskSetup.OnPreprocessModel` now has Unity's required no-argument
+  signature. `OnPostprocessModel(GameObject)` remains the post-import callback.
+  The previous pre-import signature could make Unity's reflection invocation
+  fail with `TargetParameterCountException`.
+- Texture setup now searches imported `Texture2D` assets rather than the
+  non-asset `TextureImporter` type. Normal maps and packed ARM/ORM/MS data maps
+  are configured as linear data before material creation where Unity invokes
+  the preprocessor.
+- FBX inspection found that the current `FBX_SCALE_NONE` pipeline stores unit
+  conversion in both node transforms and the file header. The importer retains
+  `Convert Units`; no extra 0.01/100 correction is applied without a Unity
+  import test.
+- Vehicle physics uses four child wheel objects under the car Rigidbody rather
+  than trying to add four `WheelCollider` components to one GameObject. Setup
+  reuses the child hierarchy after a domain reload and handles a failed
+  `AddComponent` without dereferencing null.
+- Root and `Game/` copies of both scripts are synchronized. The local downloaded
+  source archives are ignored rather than included in the deliverable.
+
+Static checks completed in this pass: both package manifests contain the five
+required Unity modules, `git diff --check` passes, and all 18 current FBX files
+have the expected `UnitScaleFactor=1` metadata. These checks do **not** verify
+Unity editor-script compilation, material appearance, wheel handling, or
+Play Mode. The Strax house/props remain an unintegrated candidate; its transform
+and license review is still required before replacing any existing interior.
+
 ## Package
 
 `Game.zip` is regenerated from the `Game/` project after the asset, provenance, report, and font changes. The archive excludes generated `dist/`, `node_modules/`, screenshots, logs, and local editor state; it includes the Unity assets, web GLBs, source mirrors, licenses, and reproducible tools. Archive verification checks required font, realistic model, provenance, license, and tool entries and runs `testzip` before replacing the deliverable.

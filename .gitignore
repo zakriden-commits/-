@@ -4,6 +4,8 @@ dist/
 previews/
 shots/
 coverage/
+# Downloaded source archives used for local asset inspection; do not package them.
+google_drive/
 
 # Local environment / editor files
 .DS_Store

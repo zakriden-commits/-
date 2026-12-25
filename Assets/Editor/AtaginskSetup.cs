@@ -9,7 +9,9 @@ public sealed class AtaginskSetup : AssetPostprocessor
     private const string ModelsFolder = "Assets/Resources/Models";
     private const string CharacterPath = ModelsFolder + "/character.fbx";
     internal const string ControllerPath = "Assets/Resources/AnimatorControllers/Humanoid.controller";
+    internal const string SetupStateKey = "Ataginsk.SetupCompleted";
     private static bool controllerScheduled;
+    private static bool setupRunning;
 
     private static bool IsCharacterPath(string path)
     {
@@ -17,14 +19,29 @@ public sealed class AtaginskSetup : AssetPostprocessor
         return file == "character.fbx" || file.StartsWith("character_", System.StringComparison.Ordinal) && file.EndsWith(".fbx", System.StringComparison.Ordinal);
     }
 
-    private void OnPreprocessModel(GameObject model)
+    private void OnPreprocessModel()
     {
+        // AssetPostprocessor invokes this callback with no arguments.  A
+        // GameObject parameter belongs to OnPostprocessModel, not here; using
+        // the wrong signature makes Unity's reflection invocation fail with
+        // TargetParameterCountException during the first FBX import.
         ModelImporter importer = assetImporter as ModelImporter;
         if (importer != null)
         {
             // This hook runs before the current FBX is imported, so the first
             // import already uses the required scale/rig/material settings.
             ConfigureImporter(importer, assetPath);
+        }
+    }
+
+    private void OnPreprocessTexture()
+    {
+        TextureImporter importer = assetImporter as TextureImporter;
+        if (importer != null)
+        {
+            // Set the color space before Unity creates the material.  Normal
+            // and packed metallic/roughness maps are data, not sRGB images.
+            ConfigureTextureImport(importer, assetPath, false);
         }
     }
 
@@ -40,27 +57,106 @@ public sealed class AtaginskSetup : AssetPostprocessor
     [MenuItem("Ataginsk/Setup models and animator")]
     public static void SetupAll()
     {
-        string[] guids = AssetDatabase.FindAssets("t:ModelImporter", new[] { ModelsFolder });
+        if (setupRunning)
+        {
+            return;
+        }
+        setupRunning = true;
+        try
+        {
+            AssetDatabase.Refresh();
+            ConfigureTextureImports();
+
+            // Enumerate the files, not only already-imported ModelImporters.
+            // A fresh archive has no .meta files, so the first Unity scan must
+            // be allowed to create and import every FBX before Play begins.
+            string[] files = Directory.GetFiles(ModelsFolder, "*.fbx", SearchOption.AllDirectories);
+            int configured = 0;
+            foreach (string file in files)
+            {
+                string path = file.Replace('\\', '/');
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                ModelImporter importer = AssetImporter.GetAtPath(path) as ModelImporter;
+                if (importer == null)
+                {
+                    Debug.LogError("Ataginsk: Unity could not import " + path + ". Check the FBX import log.");
+                    continue;
+                }
+                ConfigureImporter(importer, path);
+                importer.SaveAndReimport();
+                configured++;
+            }
+            EnsureAnimatorController();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            SessionState.SetBool(SetupStateKey, true);
+            Debug.Log("Ataginsk: configured " + configured + " FBX models and normal-map textures.");
+        }
+        finally
+        {
+            setupRunning = false;
+        }
+    }
+
+    private static bool IsNormalMapPath(string path)
+    {
+        string file = Path.GetFileName(path).ToLowerInvariant();
+        // The current pipeline uses _normal; the Blender pack also uses _N.
+        return file.IndexOf("_normal.", System.StringComparison.Ordinal) >= 0 ||
+               file.IndexOf("_n.", System.StringComparison.Ordinal) >= 0;
+    }
+
+    private static bool IsDataMapPath(string path)
+    {
+        string file = Path.GetFileName(path).ToLowerInvariant();
+        return file.IndexOf("_arm.", System.StringComparison.Ordinal) >= 0 ||
+               file.IndexOf("_orm.", System.StringComparison.Ordinal) >= 0 ||
+               file.IndexOf("_ms.", System.StringComparison.Ordinal) >= 0 ||
+               file.IndexOf("_metallic", System.StringComparison.Ordinal) >= 0 ||
+               file.IndexOf("_roughness", System.StringComparison.Ordinal) >= 0;
+    }
+
+    private static void ConfigureTextureImport(TextureImporter importer, string path, bool saveAndReimport)
+    {
+        bool normal = IsNormalMapPath(path);
+        bool data = IsDataMapPath(path);
+        TextureImporterType type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+        bool srgb = !normal && !data;
+        if (importer.textureType == type && importer.sRGBTexture == srgb)
+        {
+            return;
+        }
+        importer.textureType = type;
+        importer.sRGBTexture = srgb;
+        if (saveAndReimport)
+        {
+            importer.SaveAndReimport();
+        }
+    }
+
+    private static void ConfigureTextureImports()
+    {
+        // FindAssets searches imported assets, not importer objects.  Use the
+        // Texture2D asset type and then obtain each file's TextureImporter.
+        string[] guids = AssetDatabase.FindAssets("t:Texture2D", new[] { ModelsFolder });
         foreach (string guid in guids)
         {
             string path = AssetDatabase.GUIDToAssetPath(guid);
-            ModelImporter importer = AssetImporter.GetAtPath(path) as ModelImporter;
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer != null)
             {
-                ConfigureImporter(importer, path);
-                importer.SaveAndReimport();
+                ConfigureTextureImport(importer, path, true);
             }
         }
-        EnsureAnimatorController();
-        AssetDatabase.SaveAssets();
     }
 
     public static void ConfigureImporter(ModelImporter importer, string path)
     {
         bool character = IsCharacterPath(path);
-        // Generated FBX files are metre-based.  Convert Units preserves their
-        // baked scale; Scale Factor remains 1 (centimetre sources are baked
-        // by tools/unity_model_pipeline.py before export).
+        // The preparation pipeline uses FBX_SCALE_NONE. Its FBX files carry
+        // unit conversion in both the node transforms and the file header;
+        // preserve Convert Units until the size is checked in Unity 2022.3.
+        // Do not add another 0.01/100 correction without an import test.
         importer.globalScale = 1f;
         importer.useFileScale = true;
         importer.bakeAxisConversion = true;
@@ -203,6 +299,12 @@ public static class AtaginskSetupInitializer
                 EditorApplication.delayCall += WaitForModels;
             }
             return;
+        }
+        if (!SessionState.GetBool(AtaginskSetup.SetupStateKey, false))
+        {
+            // Run once per editor session after the initial asset scan. This
+            // prevents Play from starting with only procedural fallbacks.
+            AtaginskSetup.SetupAll();
         }
         AtaginskSetup.EnsureAnimatorController();
         bool exists = AssetDatabase.LoadAssetAtPath<AnimatorController>(AtaginskSetup.ControllerPath) != null;

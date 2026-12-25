@@ -12,6 +12,7 @@ public sealed class CarControl : MonoBehaviour
     public float AISteer;
 
     private Rigidbody body;
+    private GameObject physicsWheels;
     private readonly WheelCollider[] wheelColliders = new WheelCollider[4];
     private bool initialized;
     private bool stopped;
@@ -114,6 +115,18 @@ public sealed class CarControl : MonoBehaviour
 
     private void SetupPhysics()
     {
+        if (Profile == null)
+        {
+            Profile = new CarProfile();
+        }
+        if (body == null)
+        {
+            body = GetComponent<Rigidbody>();
+        }
+        if (body == null)
+        {
+            body = gameObject.AddComponent<Rigidbody>();
+        }
         body.mass = Profile.Style == CarStyle.Bus ? 9000f : Profile.Style == CarStyle.Suv || Profile.Style == CarStyle.Pickup ? 1900f : 1300f;
         body.drag = 0.08f;
         body.angularDrag = 0.45f;
@@ -138,12 +151,59 @@ public sealed class CarControl : MonoBehaviour
             new Vector3(-x, Profile.WheelRadius, -z),
             new Vector3(x, Profile.WheelRadius, -z)
         };
-        WheelCollider[] existingWheels = GetComponents<WheelCollider>();
+        // A WheelCollider cannot be duplicated on the car root. Use one child
+        // object per wheel, all under the same Rigidbody as the car.
+        foreach (WheelCollider oldWheel in GetComponents<WheelCollider>())
+        {
+            oldWheel.enabled = false;
+        }
+        if (physicsWheels == null)
+        {
+            // Initialize can run again after a domain reload.  Reuse the
+            // existing child instead of creating a second set of wheels.
+            Transform existing = transform.Find("Physics_Wheels");
+            physicsWheels = existing != null ? existing.gameObject : null;
+        }
+        if (physicsWheels == null)
+        {
+            physicsWheels = new GameObject("Physics_Wheels");
+            physicsWheels.transform.SetParent(transform, false);
+            physicsWheels.transform.localPosition = Vector3.zero;
+            physicsWheels.transform.localRotation = Quaternion.identity;
+        }
         for (int i = 0; i < 4; i++)
         {
-            WheelCollider wheel = i < existingWheels.Length ? existingWheels[i] : gameObject.AddComponent<WheelCollider>();
+            string wheelName = "WheelCollider_" + i;
+            Transform wheelTransform = physicsWheels.transform.Find(wheelName);
+            GameObject wheelObject;
+            if (wheelTransform == null)
+            {
+                wheelObject = new GameObject(wheelName);
+                wheelObject.transform.SetParent(physicsWheels.transform, false);
+            }
+            else
+            {
+                wheelObject = wheelTransform.gameObject;
+            }
+            wheelObject.transform.localPosition = positions[i];
+            wheelObject.transform.localRotation = Quaternion.identity;
+            WheelCollider wheel = wheelObject.GetComponent<WheelCollider>();
+            if (wheel == null)
+            {
+                wheel = wheelObject.AddComponent<WheelCollider>();
+            }
+            if (wheel == null)
+            {
+                // AddComponent can fail if a custom/prefab wheel hierarchy
+                // already occupies this object.  Never dereference it: the
+                // fixed-update loops already handle a missing wheel.
+                wheelColliders[i] = null;
+                Debug.LogError("CarControl: could not create WheelCollider_" + i + " on " + name + ".", this);
+                continue;
+            }
+            wheel.enabled = true;
             wheelColliders[i] = wheel;
-            wheel.center = positions[i];
+            wheel.center = Vector3.zero;
             wheel.radius = Profile.WheelRadius;
             wheel.suspensionDistance = Profile.WheelRadius * 0.65f;
             wheel.suspensionSpring = new JointSpring
